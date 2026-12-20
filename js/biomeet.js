@@ -352,6 +352,10 @@
     openBioMeetNewTab(roomId = null, autoJoin = true) {
       if (!this.access.requireAuth('BioMeet Pro zalını yeni pəncərədə açmaq')) return;
       this.access.syncActorPassport();
+      const box = document.getElementById('biomeetEmbeddedIframeContainer');
+      if (box && !box.classList.contains('hidden')) {
+        this.closeEmbeddedBioMeet(true);
+      }
       const room = (roomId && BIOMEET_ROOMS.find((r) => r.id === roomId)) || this.currentRoom || BIOMEET_ROOMS[0];
       this.currentRoom = room;
       const liveInRoom = this.getMeetings().find((m) => m && m.roomId === room.id && m.status === 'live') || null;
@@ -446,7 +450,7 @@
             try {
               if (box && box.classList.contains('hidden')) f.src = 'about:blank';
             } catch (e) {}
-          }, 80);
+          }, 180);
         } else {
           frame.src = 'about:blank';
         }
@@ -597,6 +601,7 @@
         liveMeeting.sessionId = freshSession.sessionId;
         liveMeeting.meetingCode = freshSession.sessionId;
         this._persistMeeting(liveMeeting);
+        this.broadcastLiveMeetingStart(liveMeeting);
       }
 
       this.links.syncSessionUI(this.currentRoom.id);
@@ -917,14 +922,14 @@
       if (!req) return;
 
       const selectedRoom = BIOMEET_ROOMS.find((r) => r.id === req.roomId) || BIOMEET_ROOMS[0];
-      const freshSession = this.links.mintFreshSession(selectedRoom.id, req.requesterOwnerKey || actor.ownerKey);
+      const activeSession = this.links.getOrMintSession(selectedRoom.id);
       const approvedMeeting = {
         id: `meet_req_${Date.now()}`,
         title: req.title,
         room: selectedRoom.name,
         roomId: selectedRoom.id,
-        sessionId: freshSession.sessionId,
-        meetingCode: freshSession.sessionId,
+        sessionId: activeSession.sessionId,
+        meetingCode: activeSession.sessionId,
         hostName: req.requesterName || 'CMSS Üzvü',
         hostRole: 'Təsdiqlənmiş Üzv Moderator',
         hostOwnerKey: req.requesterOwnerKey || '',
@@ -1046,8 +1051,33 @@
         }
       }
 
-      if (hostNameInput) hostNameInput.value = actor.fullName;
-      if (hostRoleSelect) hostRoleSelect.value = actor.roleLabel;
+      const roomSelect = document.getElementById('schedRoomId');
+      if (roomSelect && this.currentRoom && this.currentRoom.id) {
+        roomSelect.value = this.currentRoom.id;
+      }
+
+      if (hostNameInput) {
+        hostNameInput.value = actor.fullName;
+        hostNameInput.readOnly = true;
+      }
+      if (hostRoleSelect) {
+        const targetRole = String(actor.roleLabel || 'CMSS Üzvü').trim();
+        let hasOpt = false;
+        for (let i = 0; i < hostRoleSelect.options.length; i++) {
+          if (hostRoleSelect.options[i].value === targetRole) {
+            hasOpt = true;
+            break;
+          }
+        }
+        if (!hasOpt) {
+          const opt = document.createElement('option');
+          opt.value = targetRole;
+          opt.textContent = targetRole;
+          hostRoleSelect.appendChild(opt);
+        }
+        hostRoleSelect.value = targetRole;
+        hostRoleSelect.disabled = true;
+      }
 
       const now = new Date();
       const dateInput = document.getElementById('schedDate');
@@ -1056,6 +1086,12 @@
       if (timeInput) timeInput.value = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
       modal.classList.remove('hidden');
+      const schedTitleInput = document.getElementById('schedTitle');
+      if (schedTitleInput) {
+        setTimeout(() => {
+          try { schedTitleInput.focus(); } catch (e) {}
+        }, 40);
+      }
     }
 
     closeScheduleModal() {
@@ -1077,8 +1113,8 @@
       const title = document.getElementById('schedTitle')?.value.trim();
       const roomId = document.getElementById('schedRoomId')?.value;
       const meetingType = document.getElementById('schedMeetingType')?.value;
-      const hostName = document.getElementById('schedHostName')?.value.trim() || actor.fullName;
-      const hostRole = document.getElementById('schedHostRole')?.value || actor.roleLabel;
+      const hostName = actor.fullName;
+      const hostRole = actor.roleLabel;
       const isLiveNow = canDirect && Boolean(document.getElementById('schedIsLiveNow')?.checked);
       const date = document.getElementById('schedDate')?.value;
       const time = document.getElementById('schedTime')?.value;
@@ -1135,23 +1171,35 @@
       if (isLiveNow) {
         const activeInRoom = this.getMeetings().find((m) => m.roomId === selectedRoom.id && m.status === 'live');
         if (activeInRoom) {
-          if (typeof global.showToast === 'function') {
-            global.showToast(`"${selectedRoom.name}" zalında hazırda "${activeInRoom.title}" dərsi gedir. Başqa otaq seçin.`, 'error');
+          const isStale = Boolean(activeInRoom.createdAtMs && (Date.now() - activeInRoom.createdAtMs > 4 * 3600 * 1000));
+          const canReplace =
+            Boolean(activeInRoom.isAutoPlaceholder) ||
+            (activeInRoom.hostOwnerKey && activeInRoom.hostOwnerKey === actor.ownerKey) ||
+            actor.role === 'president' ||
+            isStale;
+          if (canReplace) {
+            activeInRoom.status = 'completed';
+            activeInRoom.endedAt = new Date().toISOString();
+            await this._persistMeeting(activeInRoom);
+          } else {
+            if (typeof global.showToast === 'function') {
+              global.showToast(`"${selectedRoom.name}" zalında hazırda "${activeInRoom.title}" dərsi gedir. Başqa otaq seçin.`, 'error');
+            }
+            return;
           }
-          return;
         }
       }
 
-      // Mint a brand-new unique cryptographic session link for every new meeting!
-      const freshSession = this.links.mintFreshSession(selectedRoom.id, actor.ownerKey);
+      // Use deterministic canonical session code unless explicitly rotated by a moderator
+      const activeSession = this.links.getOrMintSession(selectedRoom.id);
 
       const newMeeting = {
         id: `meet_${Date.now()}`,
         title,
         room: selectedRoom.name,
         roomId: selectedRoom.id,
-        sessionId: freshSession.sessionId,
-        meetingCode: freshSession.sessionId,
+        sessionId: activeSession.sessionId,
+        meetingCode: activeSession.sessionId,
         hostName,
         hostRole,
         hostOwnerKey: actor.ownerKey,
@@ -1166,7 +1214,9 @@
         agenda: agenda || 'CarboxMol Scientific Society (CMSS) elmi tədris sessiyası.',
         allowStudentMic: true,
         isRecorded: true,
-        meetingType: meetingType || 'Ümumi Mühazirə'
+        meetingType: meetingType || 'Ümumi Mühazirə',
+        createdAtMs: Date.now(),
+        isAutoPlaceholder: false
       };
 
       await this._persistMeeting(newMeeting);
@@ -1180,16 +1230,24 @@
 
       if (isLiveNow) {
         this.currentRoom = selectedRoom;
-        this.links.adoptSession(selectedRoom.id, freshSession.sessionId, 'new-meeting');
+        this.links.adoptSession(selectedRoom.id, activeSession.sessionId, 'new-meeting');
         this.activeMeeting = newMeeting;
         this.broadcastLiveMeetingStart(newMeeting);
         if (typeof global.navigateTo === 'function') global.navigateTo('biomeet');
         this.openLiveBioMeetRoom(selectedRoom.id, newMeeting);
         if (typeof global.showToast === 'function') {
-          global.showToast(`"${title}" yeni dinamik otaq linki ilə başladı!`, 'success');
+          global.showToast(`"${title}" canlı dərsi başladı!`, 'success');
         }
-      } else if (typeof global.showToast === 'function') {
-        global.showToast('Görüş yeni otaq linki ilə cədvələ əlavə edildi!', 'success');
+      } else {
+        this._broadcastCrossClientEvent('MEETING_SCHEDULED', {
+          type: 'MEETING_SCHEDULED',
+          action: 'MEETING_SCHEDULED',
+          meeting: newMeeting,
+          timestamp: Date.now()
+        });
+        if (typeof global.showToast === 'function') {
+          global.showToast('Görüş cədvələ əlavə edildi!', 'success');
+        }
       }
     }
 
@@ -1211,13 +1269,15 @@
         return;
       }
 
-      const freshSession = this.links.mintFreshSession(m.roomId || this.currentRoom.id, actor.ownerKey);
+      const activeSession = this.links.getOrMintSession(m.roomId || this.currentRoom.id);
       m.status = 'live';
       m.date = 'İndi Canlı';
       m.startTime = 'Hazırda';
-      m.sessionId = freshSession.sessionId;
-      m.meetingCode = freshSession.sessionId;
+      m.sessionId = activeSession.sessionId;
+      m.meetingCode = activeSession.sessionId;
       m.hostOwnerKey = m.hostOwnerKey || actor.ownerKey;
+      m.createdAtMs = Date.now();
+      m.isAutoPlaceholder = false;
 
       await this._persistMeeting(m);
       this.selectRoom(m.roomId || this.currentRoom.id);
@@ -1814,6 +1874,17 @@
     _broadcastCrossClientEvent(type, payload) {
       if (global.SyncEngine) global.SyncEngine.broadcast(type, payload);
       try { localStorage.setItem('wcu_live_meeting_sync_event', JSON.stringify(payload)); } catch (e) {}
+      if (
+        (type === 'LIVE_MEETING_STARTED' || type === 'LIVE_MEETING_ENDED' || type === 'MEETING_SCHEDULED') &&
+        typeof global.publishCloudSyncEvent === 'function'
+      ) {
+        try {
+          global.publishCloudSyncEvent(Object.assign({
+            eventId: `evt-bm-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            action: type
+          }, payload));
+        } catch (e) {}
+      }
       if (global.CMSS && global.CMSS.sync && global.CMSS.sync.hasServerApi()) {
         fetch('/api/sync', {
           method: 'POST',
@@ -1909,6 +1980,16 @@
         this.renderPortalMeetings('coordinator');
         this.renderPortalMeetings('president');
         this.checkAndSyncLiveMeetingState();
+      } else if (type === 'MEETING_SCHEDULED') {
+        const incoming = event.meeting || (event.payload && event.payload.meeting);
+        if (!incoming) return;
+        this._persistMeeting(incoming);
+        this.renderMeetings();
+        this.renderRoomsList();
+        this.renderPortalMeetings('member');
+        this.renderPortalMeetings('teacher');
+        this.renderPortalMeetings('coordinator');
+        this.renderPortalMeetings('president');
       } else if (type === 'LIVE_MEETING_ATTENDEE_JOINED' || type === 'MEETING_SAVED' || type === 'RECORDING_SAVED' || type === 'RECORDING_DELETED') {
         this.renderMeetings();
         this.renderRoomsList();
@@ -1952,7 +2033,9 @@
           agenda: 'Canlı səsli/görüntülü görüş, ekran paylaşımı və şəxsi arxiv qeydi.',
           allowStudentMic: true,
           isRecorded: true,
-          meetingType
+          meetingType,
+          createdAtMs: Date.now(),
+          isAutoPlaceholder: true
         };
         this._persistMeeting(live);
         this.activeMeeting = live;
@@ -2027,8 +2110,8 @@
         this.broadcastLiveMeetingEnd(meetingToClose.id);
       }
 
-      // Automatically rotate room link on session termination so old link expires permanently!
-      this.links.mintFreshSession(roomId, `post-end:${actor.ownerKey}`);
+      // Reset room back to its canonical deterministic session code after ending
+      this.links.resetToCanonicalSession(roomId);
       this.closeEmbeddedBioMeet(true);
       this.syncBioMeetStageUI();
 

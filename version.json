@@ -1,8 +1,8 @@
 {
-  "version": "5.1.1",
-  "build": "20261220-cmss-v511-biomeet-pro-perf-crash-fix",
-  "timestamp": 1797776400000,
+  "version": "5.1.2",
+  "build": "20261220-cmss-v512-biomeet-multiuser-modal-ghost-fix",
+  "timestamp": 1797780000000,
   "organization": "CarboxMol Scientific Society (CMSS)",
   "domain": "https://cmss-org.github.io/",
-  "description": "CarboxMol Scientific Society (CMSS) v5.1.1 — BioMeet Pro donma ve cokme probleminin tam helli (MutationObserver sonsuz mikrotask dovresinin legvi, ani 0-gozleme auto-join, 360p balansli default, AES-GCM on-filtrleme, ICE batching, rAF UI coalescing, memoized passport ve GPU backdrop-blur optimizasiyasi)"
+  "description": "CarboxMol Scientific Society (CMSS) v5.1.2 — BioMeet Pro kanonik otaq eslesdirilmesi, per-broker hello ve QoS 1 kontrol mesajlari, sinxron bye ve ownerKey ghost/eks temizlemesi, yeni pencerede iframe baglanmasi ve unclosed collabProposeModal (scheduleMeetingModal) duzelisi"
 }

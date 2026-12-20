@@ -3293,7 +3293,36 @@ document.addEventListener("DOMContentLoaded", () => {
             const isFromSelfTab = payload.eventId && window._localPublishedEventIds && window._localPublishedEventIds.has(payload.eventId);
 
             if (payload.action && (payload.action.startsWith("LIVE_MEETING_") || payload.action.startsWith("MEETING_"))) {
-              if (_isRealEngine(window.BioMeetEngine) && typeof window.BioMeetEngine.handleLiveSyncEvent === "function") {
+              if (payload.action === "LIVE_MEETING_STARTED" && payload.meeting && payload.meeting.id) {
+                data.meetings = Array.isArray(data.meetings) ? data.meetings : [];
+                const incoming = Object.assign({}, payload.meeting, { status: "live" });
+                const idx = data.meetings.findIndex(m => m && m.id === incoming.id);
+                if (idx === -1) data.meetings.unshift(incoming);
+                else data.meetings[idx] = Object.assign({}, data.meetings[idx], incoming);
+                changed = true;
+                if (window.BioMeetEngine && typeof window.BioMeetEngine.handleLiveSyncEvent === "function") {
+                  window.BioMeetEngine.handleLiveSyncEvent(payload);
+                }
+              } else if (payload.action === "LIVE_MEETING_ENDED" && payload.meetingId) {
+                data.meetings = Array.isArray(data.meetings) ? data.meetings : [];
+                const target = data.meetings.find(m => m && m.id === payload.meetingId);
+                if (target && target.status !== "completed") {
+                  target.status = "completed";
+                  changed = true;
+                }
+                if (_isRealEngine(window.BioMeetEngine) && typeof window.BioMeetEngine.handleLiveSyncEvent === "function") {
+                  window.BioMeetEngine.handleLiveSyncEvent(payload);
+                }
+              } else if (payload.action === "MEETING_SCHEDULED" && payload.meeting && payload.meeting.id) {
+                data.meetings = Array.isArray(data.meetings) ? data.meetings : [];
+                const idx = data.meetings.findIndex(m => m && m.id === payload.meeting.id);
+                if (idx === -1) data.meetings.unshift(payload.meeting);
+                else data.meetings[idx] = Object.assign({}, data.meetings[idx], payload.meeting);
+                changed = true;
+                if (_isRealEngine(window.BioMeetEngine) && typeof window.BioMeetEngine.handleLiveSyncEvent === "function") {
+                  window.BioMeetEngine.handleLiveSyncEvent(payload);
+                }
+              } else if (_isRealEngine(window.BioMeetEngine) && typeof window.BioMeetEngine.handleLiveSyncEvent === "function") {
                 window.BioMeetEngine.handleLiveSyncEvent(payload);
               }
             }

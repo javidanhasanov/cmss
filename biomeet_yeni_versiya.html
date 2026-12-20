@@ -3696,6 +3696,7 @@
           'toast.recPickTab': 'Yazılış üçün görüş tabını seçin (tab səsini paylaşmağı işarələyə bilərsiniz).',
           'toast.recSaved': 'Görüş yazılışı cihazınıza yükləndi.',
           'toast.leftMeeting': 'Görüşdən çıxdınız.',
+          'toast.superseded': 'Görüş başqa pəncərədə və ya cihazda açıldığı üçün bu sessiya bağlandı.',
           'title.toggleMic': 'Mikrofonu aç / bağla',
           'title.toggleCam': 'Kameranı aç / bağla',
           'title.flipCam': 'Kameranı çevir (ön / arxa)',
@@ -3946,6 +3947,7 @@
           'toast.recPickTab': 'Select the meeting tab to record (check share tab audio if needed).',
           'toast.recSaved': 'Meeting recording downloaded to your device.',
           'toast.leftMeeting': 'You left the meeting.',
+          'toast.superseded': 'Meeting opened in another tab or device; this session was closed.',
           'title.toggleMic': 'Mute / unmute microphone',
           'title.toggleCam': 'Turn camera on / off',
           'title.flipCam': 'Flip camera (front / back)',
@@ -4958,6 +4960,52 @@
         return JSON.stringify({ v: 2, id: outerId, f: outerFrom, m: 'xor', ct: bytesToBase64(out) });
       }
 
+      function encryptPacketSyncXor(obj) {
+        const json = JSON.stringify(obj);
+        const outerId = obj && obj.msgId ? obj.msgId : '';
+        const outerFrom = obj && obj.from ? obj.from : '';
+        const data = new TextEncoder().encode(json);
+        const keyBytes = new TextEncoder().encode(state.fallbackSecret || 'biomeet');
+        const out = new Uint8Array(data.length);
+        for (let i = 0; i < data.length; i++) out[i] = data[i] ^ keyBytes[i % keyBytes.length];
+        return JSON.stringify({ v: 2, id: outerId, f: outerFrom, m: 'xor', ct: bytesToBase64(out) });
+      }
+
+      function getEffectiveMyOwnerKey() {
+        return String((CMSS_ACTOR && CMSS_ACTOR.authenticated && CMSS_ACTOR.ownerKey) || state.me.ownerKey || '').trim();
+      }
+
+      function isControlPacketType(type) {
+        return type === 'hello' || type === 'welcome' || type === 'bye' || type === 'mod-cmd' || type === 'sdp';
+      }
+
+      function sendSyncBye() {
+        if (!state.inMeeting) return;
+        if (state.byeSentForJoinTs && state.byeSentForJoinTs === state.joinTs) return;
+        state.byeSentForJoinTs = state.joinTs || Date.now();
+        try {
+          const topic = getTopicBroadcast();
+          const msg = {
+            type: 'bye',
+            ownerKey: getEffectiveMyOwnerKey(),
+            joinTs: state.joinTs || 0,
+            msgId: `${state.myId}_bye_${Date.now()}_${randomId(5)}`,
+            from: state.myId,
+            ts: Date.now()
+          };
+          recordSeenMsg(msg.msgId);
+          const rawBye = encryptPacketSyncXor(msg);
+          if (state.localBc) {
+            try { state.localBc.postMessage({ topic, payload: rawBye }); } catch (_) {}
+          }
+          state.mqttClients.forEach((client) => {
+            if (client && client.connected) {
+              try { client.publish(topic, rawBye, { qos: 1 }); } catch (_) {}
+            }
+          });
+        } catch (_) {}
+      }
+
       function fastRejectWireEnvelope(rawStr) {
         try {
           const env = typeof rawStr === 'string' ? JSON.parse(rawStr) : rawStr;
@@ -5091,6 +5139,10 @@
               await handleEncryptedWireMessage(payload);
             }
           };
+          if (state.inMeeting) {
+            state.lastHelloSentAt = Date.now();
+            broadcastPresence('hello');
+          }
         }
 
         if (typeof window.mqtt === 'undefined') {
@@ -5116,12 +5168,13 @@
             client.on('connect', () => {
               state.connectedBrokers.add(broker.name);
               updateSignalBadges();
-              client.subscribe([topicAll, topicMe], { qos: 0 }, (err) => {
+              client.subscribe([topicAll, topicMe], { qos: 1 }, (err) => {
                 if (!err && state.inMeeting) {
-                  if (Date.now() - (state.lastHelloSentAt || 0) > 2500) {
-                    state.lastHelloSentAt = Date.now();
-                    broadcastPresence('hello');
-                  }
+                  state.lastHelloSentAt = Date.now();
+                  publishEncrypted(topicAll, {
+                    type: 'hello',
+                    user: buildMyPresenceSummary()
+                  }, client);
                 }
               });
             });
@@ -5148,20 +5201,27 @@
         });
       }
 
-      function disconnectSignalingMesh() {
+      function disconnectSignalingMesh(force = false) {
         if (state.localBc) {
           try { state.localBc.close(); } catch (_) {}
           state.localBc = null;
         }
         state.mqttClients.forEach((c) => {
-          try { c.end(true); } catch (_) {}
+          try {
+            c.end(Boolean(force));
+            if (!force) {
+              setTimeout(() => {
+                try { c.end(true); } catch (_) {}
+              }, 160);
+            }
+          } catch (_) {}
         });
         state.mqttClients = [];
         state.connectedBrokers.clear();
         updateSignalBadges();
       }
 
-      async function publishEncrypted(topic, packetObj) {
+      async function publishEncrypted(topic, packetObj, singleClient = null) {
         if (!state.inMeeting && packetObj.type !== 'bye') return;
         const msg = {
           ...packetObj,
@@ -5171,6 +5231,14 @@
         };
         recordSeenMsg(msg.msgId);
         const encryptedStr = await encryptPacket(msg);
+        const mqttOpts = { qos: isControlPacketType(packetObj.type) ? 1 : 0 };
+
+        if (singleClient) {
+          if (singleClient.connected) {
+            try { singleClient.publish(topic, encryptedStr, mqttOpts); } catch (_) {}
+          }
+          return;
+        }
 
         if (state.localBc) {
           try { state.localBc.postMessage({ topic, payload: encryptedStr }); } catch (_) {}
@@ -5178,7 +5246,7 @@
 
         state.mqttClients.forEach((client) => {
           if (client && client.connected) {
-            try { client.publish(topic, encryptedStr, { qos: 0 }); } catch (_) {}
+            try { client.publish(topic, encryptedStr, mqttOpts); } catch (_) {}
           }
         });
       }
@@ -5996,6 +6064,47 @@
           case 'presence':
           case 'welcome': {
             if (!msg.user || !msg.user.id) return;
+            const myOwnerKey = getEffectiveMyOwnerKey();
+            const peerOwnerKey = String(msg.user.ownerKey || '').trim();
+            const incomingJoinTs = Number(msg.user.joinTs || 0);
+            const myJoinTs = Number(state.joinTs || 0);
+
+            // Prevent self-clones / reflections from same authenticated CMSS user account
+            if (myOwnerKey && peerOwnerKey && peerOwnerKey === myOwnerKey) {
+              for (const [existingPid, existingPeer] of [...state.participants.entries()]) {
+                if (existingPeer && existingPeer.ownerKey === myOwnerKey) {
+                  removeParticipantCompletely(existingPid);
+                }
+              }
+              if (incomingJoinTs > myJoinTs || (incomingJoinTs === myJoinTs && String(msg.from) > String(state.myId))) {
+                leaveMeeting({ skipBye: false, silent: true });
+                showToast(t('toast.superseded'), 5000);
+                notifyParent('CMSS_BIOMEET_LEFT', { reason: 'superseded' });
+              } else {
+                sendUnicast(msg.from, {
+                  type: 'welcome',
+                  user: buildMyPresenceSummary()
+                });
+              }
+              return;
+            }
+
+            // Atomically evict any stale/ghost peerId belonging to the same remote user account
+            let replacedGhost = false;
+            if (peerOwnerKey) {
+              for (const [existingPid, existingPeer] of [...state.participants.entries()]) {
+                if (existingPid !== msg.from && existingPeer && existingPeer.ownerKey === peerOwnerKey) {
+                  const existingJoinTs = Number(existingPeer.joinTs || 0);
+                  if (incomingJoinTs >= existingJoinTs) {
+                    removeParticipantCompletely(existingPid);
+                    replacedGhost = true;
+                  } else {
+                    return;
+                  }
+                }
+              }
+            }
+
             const isExisting = state.participants.has(msg.from);
             if (!isExisting && state.participants.size >= MAX_CAPACITY - 1) {
               return;
@@ -6016,7 +6125,8 @@
               id: msg.from,
               lastSeen: Date.now()
             };
-            const topologyChanged = !isExisting ||
+            const topologyChanged = replacedGhost ||
+              !isExisting ||
               !prev ||
               prev.onStage !== nextUser.onStage ||
               prev.screen !== nextUser.screen ||
@@ -6031,7 +6141,7 @@
 
             state.participants.set(msg.from, nextUser);
 
-            if (!isExisting) {
+            if (!isExisting && !replacedGhost) {
               playSoundFx('join');
               appendChatMessage({
                 system: true,
@@ -6061,6 +6171,8 @@
 
           case 'bye': {
             const departing = state.participants.get(msg.from);
+            const byeOwnerKey = String(msg.ownerKey || (departing && departing.ownerKey) || '').trim();
+            const byeJoinTs = Number(msg.joinTs || 0);
             if (departing) {
               appendChatMessage({
                 system: true,
@@ -6069,6 +6181,13 @@
               playSoundFx('leave');
             }
             removeParticipantCompletely(msg.from);
+            if (byeOwnerKey) {
+              for (const [pid, p] of [...state.participants.entries()]) {
+                if (p && p.ownerKey === byeOwnerKey && (!byeJoinTs || Number(p.joinTs || 0) <= byeJoinTs)) {
+                  removeParticipantCompletely(pid);
+                }
+              }
+            }
             recomputeTopology();
             break;
           }
@@ -7650,6 +7769,7 @@
           state.roomPassword = roomPass;
           state.configuredMode = selectedMode;
           state.joinTs = Date.now();
+          state.byeSentForJoinTs = 0;
           state.meetingStartTs = Date.now();
           state.currentPage = 1;
           state.pinnedKey = null;
@@ -7756,7 +7876,7 @@
         const { skipBye = false, silent = false, immediateDisconnect = false } = options || {};
         if (!state.inMeeting) return;
 
-        if (!skipBye) sendBroadcast({ type: 'bye' });
+        if (!skipBye) sendSyncBye();
         state.inMeeting = false;
 
         if (state.presenceTimer) { clearInterval(state.presenceTimer); state.presenceTimer = null; }
@@ -7786,13 +7906,13 @@
 
         if (immediateDisconnect || skipBye) {
           if (state.disconnectTimer) { clearTimeout(state.disconnectTimer); state.disconnectTimer = null; }
-          disconnectSignalingMesh();
+          disconnectSignalingMesh(skipBye);
         } else {
           if (state.disconnectTimer) clearTimeout(state.disconnectTimer);
           state.disconnectTimer = setTimeout(() => {
             state.disconnectTimer = null;
-            if (!state.inMeeting) disconnectSignalingMesh();
-          }, 120);
+            if (!state.inMeeting) disconnectSignalingMesh(false);
+          }, 160);
         }
 
         $('meetingView').classList.add('hidden');
@@ -7807,11 +7927,11 @@
       function shutdownAllResources() {
         try {
           if (state.inMeeting) {
-            leaveMeeting({ silent: true, immediateDisconnect: true });
+            leaveMeeting({ silent: true, immediateDisconnect: true, skipBye: false });
           } else {
             if (state.disconnectTimer) { clearTimeout(state.disconnectTimer); state.disconnectTimer = null; }
             clearAllIceBatchTimers();
-            disconnectSignalingMesh();
+            disconnectSignalingMesh(true);
           }
           stopLocalCameraAndMic();
           const lobbyVid = $('lobbyPreviewVideo');
@@ -8306,7 +8426,14 @@
           if (window.parent && window.parent !== window) {
             notifyParent('CMSS_BIOMEET_REQUEST_AUTH');
           } else {
-            window.location.href = './#biomeet';
+            let roomParam = '';
+            try {
+              const p = new URLSearchParams(window.location.search);
+              roomParam = normalizeRoomCode(p.get('room') || '');
+            } catch (_) {}
+            window.location.href = roomParam
+              ? `./#biomeet?session=${encodeURIComponent(roomParam)}`
+              : './#biomeet';
           }
         });
 
@@ -8411,9 +8538,15 @@
           if (state.inMeeting) renderStageGrid();
         });
 
+        window.addEventListener('pagehide', () => {
+          if (state.inMeeting) {
+            sendSyncBye();
+          }
+        });
+
         window.addEventListener('beforeunload', () => {
           if (state.inMeeting) {
-            sendBroadcast({ type: 'bye' });
+            sendSyncBye();
           }
         });
       }

@@ -11503,8 +11503,9 @@ Seçilmiş pipeline: DESeq2
         </div>
       </form>
     </div>
+  </div>
 
-    <!-- Modal: Ədalətli Dərs və Görüş Rezervasiyası (Schedule Meeting Modal) -->
+  <!-- Modal: Ədalətli Dərs və Görüş Rezervasiyası (Schedule Meeting Modal) -->
     <div id="scheduleMeetingModal"
       class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
       <div
@@ -11529,7 +11530,7 @@ Seçilmiş pipeline: DESeq2
           <div id="schedPermissionNotice"
             class="hidden p-3.5 rounded-2xl bg-amber-950/50 border border-amber-500/45 text-xs text-amber-100 leading-relaxed">
             <i class="fa-solid fa-shield-halved text-amber-400 mr-1.5"></i>
-            <strong>Üzv Dərs İcazəsi Qaydası:</strong> Yeni BioMeet dərsi və ya otağı açmaq üçün tələbiniz <strong>Sədr, Müəllimlər və Koordinatorların</strong> təsdiqinə göndərilir. İcazə təsdiqlənən kimi şəxsi kabinetinizdən dərsi bir kliklə başlada biləcəksiniz.
+            <strong>Üzv Dərs İcazəsi Qaydası:</strong> Yeni BioMeet dərsi və ya otağı açmaq üçün tələbiniz <strong>Sistem İdarəçisi, Sədrlər, Müəllimlər və Koordinatorların</strong> təsdiqinə göndərilir. İcazə təsdiqlənən kimi şəxsi kabinetinizdən dərsi bir kliklə başlada biləcəksiniz.
           </div>
 
           <!-- Live Now vs Later Selection -->
@@ -11582,14 +11583,17 @@ Seçilmiş pipeline: DESeq2
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-bold text-slate-300 mb-1">Moderator / Çıxışçı Adı *</label>
-              <input id="schedHostName" type="text" required placeholder="Məs: Süleyman Hacızadə"
-                class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 focus:border-teal-500 text-xs text-white outline-none" />
+              <input id="schedHostName" type="text" required readonly placeholder="Məs: Süleyman Hacızadə"
+                class="w-full px-3.5 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-teal-300 font-bold outline-none cursor-not-allowed" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-300 mb-1">CMSS-dəki Rolunuz</label>
               <select id="schedHostRole"
                 class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 focus:border-teal-500 text-xs text-white outline-none">
-                <option value="CMSS Sədri">CMSS Sədri</option>
+                <option value="Təsisçi, Koordinator və Sistem İdarəçisi">Təsisçi, Koordinator və Sistem İdarəçisi</option>
+                <option value="Sədr">Sədr</option>
+                <option value="Elm və Tədris Koordinatoru">Elm və Tədris Koordinatoru</option>
+                <option value="Təşkilat və Media Koordinatoru">Təşkilat və Media Koordinatoru</option>
                 <option value="Elm Koordinatoru">Elm Koordinatoru</option>
                 <option value="Media Koordinatoru">Media Koordinatoru</option>
                 <option value="Müəllim / Mentor">Müəllim / Mentor</option>
@@ -11793,23 +11797,23 @@ Seçilmiş pipeline: DESeq2
     </div>
 
     <!-- Core OOP Engine & Boot Scripts (Deferred, Zero-Blocking; Feature Modules Lazy-Loaded On Demand) -->
-    <script defer src="js/core/event-bus.js?v=20261129_cmss_v400"></script>
-    <script defer src="js/core/task-scheduler.js?v=20261129_cmss_v400"></script>
-    <script defer src="js/core/perf-monitor.js?v=20261129_cmss_v400"></script>
-    <script defer fetchpriority="high" src="js/core/module-loader.js?v=20261210_cmss_v470"></script>
-    <script defer src="js/core/state-store.js?v=20261201_cmss_v411"></script>
-    <script defer src="js/core/search-engine.js?v=20261201_cmss_v410"></script>
-    <script defer src="js/core/cloud-sync.js?v=20261203_cmss_v430"></script>
-    <script defer src="js/core/email-notifier.js?v=20261203_cmss_v431"></script>
-    <script defer src="js/core/router.js?v=20261215_cmss_v500"></script>
-    <script defer src="js/core/crypto-vault.js?v=20261215_cmss_v500"></script>
-    <script defer src="js/data.js?v=20261215_cmss_v500"></script>
-    <script defer src="js/db.js?v=20261202_cmss_v420"></script>
-    <script defer src="js/security.js?v=20261215_cmss_v500"></script>
-    <script defer fetchpriority="high" src="js/app.js?v=20261215_cmss_v500"></script>
-    <script defer fetchpriority="low" src="js/seo-responsive-engine.js?v=20261202_cmss_v423"></script>
-    <script defer fetchpriority="low" src="js/i18n.js?v=20261210_cmss_v470"></script>
-    <script defer fetchpriority="low" src="js/pwa.js?v=20261203_cmss_v431"></script>
+    <script defer src="js/core/event-bus.js?v=20261220_cmss_v512"></script>
+    <script defer src="js/core/task-scheduler.js?v=20261220_cmss_v512"></script>
+    <script defer src="js/core/perf-monitor.js?v=20261220_cmss_v512"></script>
+    <script defer fetchpriority="high" src="js/core/module-loader.js?v=20261220_cmss_v512"></script>
+    <script defer src="js/core/state-store.js?v=20261220_cmss_v512"></script>
+    <script defer src="js/core/search-engine.js?v=20261220_cmss_v512"></script>
+    <script defer src="js/core/cloud-sync.js?v=20261220_cmss_v512"></script>
+    <script defer src="js/core/email-notifier.js?v=20261220_cmss_v512"></script>
+    <script defer src="js/core/router.js?v=20261220_cmss_v512"></script>
+    <script defer src="js/core/crypto-vault.js?v=20261220_cmss_v512"></script>
+    <script defer src="js/data.js?v=20261220_cmss_v512"></script>
+    <script defer src="js/db.js?v=20261220_cmss_v512"></script>
+    <script defer src="js/security.js?v=20261220_cmss_v512"></script>
+    <script defer fetchpriority="high" src="js/app.js?v=20261220_cmss_v512"></script>
+    <script defer fetchpriority="low" src="js/seo-responsive-engine.js?v=20261220_cmss_v512"></script>
+    <script defer fetchpriority="low" src="js/i18n.js?v=20261220_cmss_v512"></script>
+    <script defer fetchpriority="low" src="js/pwa.js?v=20261220_cmss_v512"></script>
 </body>
 
 </html>

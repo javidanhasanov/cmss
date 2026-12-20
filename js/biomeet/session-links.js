@@ -7,7 +7,8 @@
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'cmss_biomeet_ephemeral_sessions_v2';
+  const STORAGE_KEY = 'cmss_biomeet_ephemeral_sessions_v3';
+  const LEGACY_STORAGE_KEY = 'cmss_biomeet_ephemeral_sessions_v2';
   const SESSION_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours max validity
 
   /**
@@ -48,22 +49,37 @@
     return `${y}${m}${day}`;
   }
 
+  function normalizeCleanRoomId(roomId) {
+    const clean = String(roomId || 'general-lecture').trim().toLowerCase().replace(/[^a-z0-9_-]/gi, '');
+    return clean || 'general-lecture';
+  }
+
   class BioMeetSessionLinkManager {
     constructor(rooms) {
       this._rooms = Array.isArray(rooms) ? rooms : [];
-      /** @type {Record<string, { roomId: string, sessionId: string, createdAt: number, expiresAt: number, rotatedBy: string }>} */
+      /** @type {Record<string, { roomId: string, sessionId: string, createdAt: number, expiresAt: number, rotatedBy: string, isCustomRotated?: boolean }>} */
       this._sessions = this._loadSessions();
     }
 
     _loadSessions() {
+      try {
+        localStorage.removeItem(LEGACY_STORAGE_KEY);
+      } catch (e) {}
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         const parsed = raw ? JSON.parse(raw) : {};
         const now = Date.now();
         const valid = {};
         for (const [roomId, sess] of Object.entries(parsed || {})) {
-          if (sess && sess.sessionId && sess.expiresAt && sess.expiresAt > now) {
-            valid[roomId] = sess;
+          if (
+            sess &&
+            sess.isCustomRotated === true &&
+            sess.sessionId &&
+            sess.expiresAt &&
+            sess.expiresAt > now
+          ) {
+            const cleanRoom = normalizeCleanRoomId(roomId);
+            valid[cleanRoom] = Object.assign({}, sess, { roomId: cleanRoom });
           }
         }
         return valid;
@@ -79,21 +95,32 @@
     }
 
     /**
-     * Mint a brand-new ephemeral cryptographic session token for a room.
+     * Return deterministic canonical session ID shared across ALL devices and browsers.
+     * Ensures any two users opening the same CMSS hall join the exact same signaling channel.
+     * @param {string} roomId
+     */
+    getCanonicalSessionId(roomId) {
+      const cleanRoom = normalizeCleanRoomId(roomId);
+      return cleanRoom.startsWith('cmss-') ? cleanRoom : `cmss-${cleanRoom}`;
+    }
+
+    /**
+     * Mint a brand-new ephemeral cryptographic session token for explicit manual link rotation.
      * Old links immediately become invalid for the new signaling channel.
      * @param {string} roomId
      * @param {string} [rotatedBy]
      */
-    mintFreshSession(roomId, rotatedBy = 'system') {
-      const cleanRoom = String(roomId || 'general-lecture').replace(/[^a-z0-9_-]/gi, '');
-      const sessionId = `cmss-${formatDateStamp()}-${generateSecureToken(12)}`;
+    mintFreshSession(roomId, rotatedBy = 'manual-rotate') {
+      const cleanRoom = normalizeCleanRoomId(roomId);
+      const sessionId = `cmss-${cleanRoom.replace(/^cmss-/, '')}-${generateSecureToken(8)}`;
       const now = Date.now();
       const record = {
         roomId: cleanRoom,
         sessionId,
         createdAt: now,
         expiresAt: now + SESSION_TTL_MS,
-        rotatedBy
+        rotatedBy,
+        isCustomRotated: true
       };
       this._sessions[cleanRoom] = record;
       this._persist();
@@ -101,15 +128,38 @@
     }
 
     /**
-     * Get the current valid rotating session for a room, minting a fresh one if missing or expired.
+     * Reset a room back to its deterministic canonical session ID (e.g. after meeting ends).
+     * @param {string} roomId
+     */
+    resetToCanonicalSession(roomId) {
+      const cleanRoom = normalizeCleanRoomId(roomId);
+      if (this._sessions[cleanRoom]) {
+        delete this._sessions[cleanRoom];
+        this._persist();
+      }
+      return this.getOrMintSession(cleanRoom);
+    }
+
+    /**
+     * Get the active session for a room: returns an explicitly rotated custom session if valid,
+     * otherwise returns the deterministic canonical room session shared across all users/devices.
      * @param {string} roomId
      */
     getOrMintSession(roomId) {
-      const existing = this._sessions[roomId];
-      if (existing && existing.sessionId && existing.expiresAt > Date.now()) {
+      const cleanRoom = normalizeCleanRoomId(roomId);
+      const existing = this._sessions[cleanRoom];
+      if (existing && existing.isCustomRotated === true && existing.sessionId && existing.expiresAt > Date.now()) {
         return existing;
       }
-      return this.mintFreshSession(roomId, 'auto-init');
+      const now = Date.now();
+      return {
+        roomId: cleanRoom,
+        sessionId: this.getCanonicalSessionId(cleanRoom),
+        createdAt: now,
+        expiresAt: now + SESSION_TTL_MS,
+        rotatedBy: 'canonical',
+        isCustomRotated: false
+      };
     }
 
     /**
@@ -119,20 +169,29 @@
      * @param {string} [source]
      */
     adoptSession(roomId, sessionId, source = 'invite-link') {
+      const cleanRoom = normalizeCleanRoomId(roomId);
       const cleanSession = String(sessionId || '').trim();
-      if (!/^[a-z0-9_-]{8,64}$/i.test(cleanSession)) {
-        return this.getOrMintSession(roomId);
+      if (!/^[a-z0-9_-]{6,64}$/i.test(cleanSession)) {
+        return this.getOrMintSession(cleanRoom);
       }
+      const canonicalId = this.getCanonicalSessionId(cleanRoom);
+      const isCustom = cleanSession.toLowerCase() !== canonicalId;
       const now = Date.now();
       const record = {
-        roomId,
+        roomId: cleanRoom,
         sessionId: cleanSession,
         createdAt: now,
         expiresAt: now + SESSION_TTL_MS,
-        rotatedBy: source
+        rotatedBy: source,
+        isCustomRotated: isCustom
       };
-      this._sessions[roomId] = record;
-      this._persist();
+      if (isCustom) {
+        this._sessions[cleanRoom] = record;
+        this._persist();
+      } else if (this._sessions[cleanRoom]) {
+        delete this._sessions[cleanRoom];
+        this._persist();
+      }
       return record;
     }
 
