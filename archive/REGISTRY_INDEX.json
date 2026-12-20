@@ -1,0 +1,298 @@
+{
+  "schema_version": "2.0.0",
+  "last_updated": "2026-12-16",
+  "organization": {
+    "working_name": "CarboxMol Scientific Society (CMSS)",
+    "recommended_az_legal_name": "«Azərbaycan Bioinformatika və Hesablama Biologiyası Elmi Cəmiyyəti» İctimai Birliyi",
+    "portal_url": "https://cmss-org.github.io/",
+    "live_site_version": "5.0.0",
+    "flagship_software": [
+      {
+        "name": "Carbox",
+        "domain": "Macromolecular crystallography & carboxyl protonation analysis"
+      },
+      {
+        "name": "CarboxMol 3D Studio",
+        "demo_url": "https://carboxmol.github.io/studio.html",
+        "status": "Active development / public demo live"
+      }
+    ],
+    "founder_and_system_administrator": {
+      "full_name": "Süleyman Mehdi oğlu Hacızadə",
+      "official_title_az": "Təsisçi (Yaradıcı), Koordinator və Sistem İdarəçisi",
+      "official_title_en": "Founder, Coordinator & System Administrator",
+      "never_label_as_chair": true,
+      "emails": [
+        "suleyman.hacizade1@gmail.com",
+        "suleyman.hacizade.232bioing@wcu.edu.az"
+      ],
+      "phone": "+994 70 550 69 07"
+    },
+    "verified_active_members_count": 91,
+    "verified_active_members_as_of": "2026-12-15",
+    "orientation_day_date": "2026-12-04",
+    "international_advisors": [
+      "Prof. Qərib Mürşüdov (MRC LMB Cambridge / ETN Molekulyar Biologiya İnstitutu)",
+      "Elbay Əliyev, MSc (University of Colorado Anschutz, USA)"
+    ],
+    "academic_faculty": [
+      "Fidan Məhərrəmova (MRes, Imperial College London alumnus)",
+      "Leyla Budaqova (WCU / ETN MBİ — 12-week Molecular Docking Instructor)",
+      "Süsən Həsənova (BDU)",
+      "Sefanya Hacızadə (WCU)"
+    ],
+    "coordinators_council": [
+      "Süleyman Hacızadə (Təsisçi, Koordinator və Sistem İdarəçisi)",
+      "Fatimə Piriyeva (Elm və Tədris Koordinatoru)",
+      "Məsumə Dumanlı (Təşkilat və Media Koordinatoru)"
+    ],
+    "governance_model": "Collective Coordinators Council (3 Coordinators) — every major decision is adopted after open discussion, mutual evaluation, and consensus agreement among all coordinators."
+  },
+  "standing_rules": {
+    "zero_emoji_zero_symbol_mandate": "ABSOLUTE PERMANENT RULE (Protokol No. 06): NEVER use Unicode emojis, pictographs, decorative stars, checkmarks, flags, or ornamental symbols in ANY CMSS website code, UI, PDF/DOCX/HTML/MD documents, emails, or social posts. Use only FontAwesome vector icons in web UI.",
+    "collective_coordinators_and_founder_title_rule": "NEVER label Suleyman Hajizadeh as Sedr/Klub Sedri/President/Chair. His official title is Tesisci (Yaradici), Koordinator ve Sistem Idarecisi. Primary decisions belong collectively to the 3 Coordinators via discussion, evaluation, and consensus.",
+    "zero_plaintext_encryption_rule": "NEVER store plaintext passwords in js/data.js, data/members_registry.json, localStorage, or public network syncs. Use Salted SHA-256 + RSA-OAEP-2048 + AES-256-GCM Admin Vault (data/admin_vault.enc.json). Master key stays strictly private in archive/02_PRIVATE_GOVERNANCE/ADMIN_VAULT_RECOVERY_KEY.txt.",
+    "co_branding_rule": "External partnership documents MUST include ONLY assets/images/cmss_logo.png (left) and that specific target partner's official logo (right). Standalone/internal/government documents MUST include ONLY CMSS logo. NEVER place WCU or any third-party university logo on another partner's document.",
+    "voluntary_no_absence_rule": "100% free and voluntary participation. Zero attendance penalties, no absences (qayıb), no mandatory presence, no expulsion for missing sessions.",
+    "scientific_thinking_mission": "Primary goal beyond skills: critically reading scientific papers, co-authoring/writing original scientific papers, and cultivating scientific thinking across university students, college students, high school students, graduates, and non-university/non-college self-learners across Azerbaijan.",
+    "privacy_isolation": "archive/, AGENTS.md, CLAUDE.md, GEMINI.md, .cursorrules, .github/ belong ONLY to private CMSS-org repo and MUST stay excluded from public cmss-org.github.io (_deploy) via scripts/publish_live_pages.sh.",
+    "email_confirmation_rule": "NEVER send outgoing emails without explicit approval; always prepare Gmail drafts first.",
+    "pdf_font_rule": "Use macOS Arial.ttf (AzArial) for ReportLab PDFs; NEVER use decorative symbols or emojis."
+  },
+  "protocols": [
+    {
+      "number": "01",
+      "index": "CMSS-PR-01",
+      "date": "2026-11",
+      "title": "Təsis, WCU ilk təməl tərəfdaşlığı və 01–07 baza sənədlərin təsdiqi",
+      "file": "archive/04_PROTOCOLS_AND_RESOLUTIONS/Protokol_01_Tesis_ve_Baza_Senedler.md"
+    },
+    {
+      "number": "02",
+      "index": "CMSS-PR-02",
+      "date": "2026-12-04",
+      "title": "Akademik heyət, koordinatorlar, 04.12.2026 Orientasiya Günü və 88 aktiv üzv reyestri",
+      "file": "archive/04_PROTOCOLS_AND_RESOLUTIONS/Protokol_02_Akademik_Heyet_ve_Orientasiya_2026.md"
+    },
+    {
+      "number": "03",
+      "index": "CMSS-PR-03",
+      "date": "2026-12-10",
+      "title": "İki-trekli tədris modeli, elmi məqalə/scientific thinking missiyası, inklüziv dəstək və qayıbsız könüllü iştirak",
+      "file": "archive/04_PROTOCOLS_AND_RESOLUTIONS/Protokol_03_Iki_Trekli_Model_ve_Elmi_Dushunce_Prinsipleri.md"
+    },
+    {
+      "number": "04",
+      "index": "CMSS-PR-04",
+      "date": "2026-12-11",
+      "title": "«Bir Elm» tərəfdaşlığı, Xəzər Universiteti Bioinformatika Klubu təşəbbüsü və məcburi Co-Branding loqo qaydası",
+      "file": "archive/04_PROTOCOLS_AND_RESOLUTIONS/Protokol_04_Terefdashliqlar_ve_Brendinq_Qaydasi.md"
+    },
+    {
+      "number": "05",
+      "index": "CMSS-PR-05",
+      "date": "2026-12-11",
+      "title": "Mərkəzi Arxiv (archive/), AI Davamlılıq standartı və Azərbaycanda dövlət tanınması qərarı",
+      "file": "archive/04_PROTOCOLS_AND_RESOLUTIONS/Protokol_05_Arxiv_AI_Davamliiq_ve_Dovlet_Taninmasi.md"
+    },
+    {
+      "number": "06",
+      "index": "CMSS-PR-06",
+      "date": "2026-12-15",
+      "title": "Kollektiv Koordinatorlar Şurası (3 Koordinator), 5-Panelli Şifrəli Sistem, Eksklüziv Admin Paneli və Simvolsuz Akademik Standart",
+      "file": "archive/04_PROTOCOLS_AND_RESOLUTIONS/Protokol_06_Kollektiv_Koordinatorlar_Admin_Sifreleme_ve_Simvolsuz_Standart.md"
+    }
+  ],
+  "partnerships": [
+    {
+      "id": "wcu",
+      "name": "Qərbi Kaspi Universiteti (Western Caspian University — WCU)",
+      "status": "active_founding_partner",
+      "since": "2026-11",
+      "folder": "archive/03_PARTNERSHIPS/WCU_First_Founding_Partner/",
+      "notes": "First founding university partner; hosted 04.12.2026 Orientation Day. WCU logo MUST NOT be used on external documents for other partners."
+    },
+    {
+      "id": "bir_elm",
+      "name": "«Bir Elm» («Bir Könüllü» Tələbələrin Əməkdaşlığı İB — Azərbaycan Elm və İnnovasiyalar Proqramı)",
+      "status": "accepted_draft_reply_pending_send",
+      "accepted_date": "2026-11-29",
+      "email": "birelm23@gmail.com",
+      "pending_gmail_draft_id": "r6556855425144483252",
+      "document_index": "CMSS-2026/BE-02",
+      "logos_used": ["assets/images/cmss_logo.png", "archive/03_PARTNERSHIPS/_BRAND_ASSETS/birkonullu_circle_badge.png"],
+      "folder": "archive/03_PARTNERSHIPS/Bir_Elm_Bir_Konullu/"
+    },
+    {
+      "id": "khazar_university",
+      "name": "Xəzər Universiteti (Khazar University)",
+      "status": "outreach_draft_pending_send",
+      "prepared_date": "2026-12-11",
+      "to_emails": ["risayeva@khazar.org", "jeldarova@khazar.org", "falimardanova@khazar.org"],
+      "cc_emails": ["iisaxanli@khazar.org", "vaslanova@khazar.org", "contact@khazar.org"],
+      "pending_gmail_draft_id": "r-118986605022277643",
+      "document_index": "CMSS-2026/XU-01",
+      "logos_used": ["assets/images/cmss_logo.png", "archive/03_PARTNERSHIPS/_BRAND_ASSETS/khazar_pill_badge.png"],
+      "folder": "archive/03_PARTNERSHIPS/Xezer_Universiteti/",
+      "goal": "Establish a dedicated Bioinformatics Club within Khazar University registered under CMSS (separate from Biotechnology Club)."
+    },
+    {
+      "id": "baku_state_university",
+      "name": "Bakı Dövlət Universiteti (Baku State University — BDU)",
+      "status": "proposal_updated_v2_ready",
+      "prepared_date": "2026-12-16",
+      "document_index": "CMSS-2026/BDU-01",
+      "logos_used": [
+        "archive/03_PARTNERSHIPS/_BRAND_ASSETS/cmss_circle_badge.png",
+        "archive/03_PARTNERSHIPS/_BRAND_ASSETS/bdu_logo.png"
+      ],
+      "folder": "archive/03_PARTNERSHIPS/Baki_Dovlet_Universiteti/",
+      "files": [
+        "CMSS_BDU_Akademik_Emekdashliq_ve_Inkishaf_Teklifi_2026.pdf",
+        "CMSS_BDU_Akademik_Emekdashliq_ve_Inkishaf_Teklifi_2026.docx",
+        "CMSS_BDU_Akademik_Emekdashliq_ve_Inkishaf_Teklifi_2026.md"
+      ],
+      "goal": "Institutional academic partnership, two-track bioinformatics participation, joint seminars/research teams, and optional dual-registered BDU Bioinformatics Club.",
+      "notes": "15 verified BDU active members (#2 university community in CMSS) + 4 BDU-linked scientists/faculty (Prof. Qərib Mürşüdov, Elbay Əliyev, Süsən Həsənova, Leyla Budaqova). Co-branded CMSS (left) + BDU (right) ONLY."
+    }
+  ],
+  "state_recognition_az": {
+    "folder": "archive/06_STATE_RECOGNITION_AZ/",
+    "documents": [
+      {
+        "index": "CMSS-2026/DT-01",
+        "title": "Azərbaycanda Rəsmi Dövlət Tanınması və Müraciət Ünvanları Yol Xəritəsi",
+        "pdf": "archive/06_STATE_RECOGNITION_AZ/01_Azerbaycanda_Resmi_Taninma_Huquqi_Beledci_ve_Unvanlar.pdf",
+        "md": "archive/06_STATE_RECOGNITION_AZ/01_Azerbaycanda_Resmi_Taninma_Huquqi_Beledci_ve_Unvanlar.md"
+      },
+      {
+        "index": "CMSS-2026/DT-02",
+        "title": "AR Ədliyyə Nazirliyinə İctimai Birlik Dövlət Qeydiyyatı Müraciət Paketi",
+        "pdf": "archive/06_STATE_RECOGNITION_AZ/02_Edliyye_Nazirliyi_Dovlet_Qeydiyyati_Muraciet_Paketi_2026.pdf",
+        "md": "archive/06_STATE_RECOGNITION_AZ/02_Edliyye_Nazirliyi_Dovlet_Qeydiyyati_Muraciet_Paketi_2026.md"
+      },
+      {
+        "index": "CMSS-2026/DT-03",
+        "title": "AR Elm və Təhsil Nazirliyi və EATDA-ya Rəsmi Akademik Tanınma Müraciəti",
+        "pdf": "archive/06_STATE_RECOGNITION_AZ/03_ETN_ve_EATDA_Resmi_Akademik_Taninma_Muracieti_2026.pdf",
+        "md": "archive/06_STATE_RECOGNITION_AZ/03_ETN_ve_EATDA_Resmi_Akademik_Taninma_Muracieti_2026.md"
+      }
+    ],
+    "target_institutions": [
+      {
+        "priority": 1,
+        "role": "Primary Legal NGO / Public Union Registration",
+        "name": "AR Ədliyyə Nazirliyi — Qeydiyyat və Notariat Baş İdarəsi",
+        "address": "Bakı ş., Azadlıq pr. 72 (Nazirlik: İnşaatçılar pr. 1, AZ1073)",
+        "email": "contact@justice.gov.az",
+        "portal": "https://exidmet.justice.gov.az",
+        "hotline": "881",
+        "fee_azn": "11 AZN (paper) / 0 AZN (electronic)"
+      },
+      {
+        "priority": 2,
+        "role": "Sectoral Academic Recognition & University Clubs Endorsement",
+        "name": "AR Elm və Təhsil Nazirliyi (ETN) & Elm və Ali Təhsil üzrə Dövlət Agentliyi (EATDA)",
+        "email": "office@edu.gov.az / info@eatda.edu.az",
+        "portal": "https://portal.edu.az/ | https://eatda.edu.az/",
+        "hotline": "146 / 146-6"
+      },
+      {
+        "priority": 3,
+        "role": "Scientific Patronage & Peer Endorsement",
+        "name": "AR ETN Molekulyar Biologiya İnstitutu (MBİ) & AMEA",
+        "address": "Bakı ş., İzzət Nəbiyev küç. 11",
+        "portal": "https://imbb.az/ | https://science.gov.az/"
+      },
+      {
+        "priority": 4,
+        "role": "Youth Grants & Youth Organizations Registry",
+        "name": "AR Gənclər Fondu & Gənclər və İdman Nazirliyi (GİN)",
+        "email": "office@youthfoundation.az",
+        "portal": "https://youthfoundation.az/ | https://mys.gov.az/"
+      },
+      {
+        "priority": 5,
+        "role": "Post-Registration NGO State Grants",
+        "name": "QHT-lərə Dövlət Dəstəyi Agentliyi",
+        "email": "office@ngoagency.gov.az",
+        "portal": "https://ngoagency.gov.az/"
+      },
+      {
+        "priority": 6,
+        "role": "STEM, Open-Source Bioinformatics & Hackathon Ecosystem",
+        "name": "İnnovasiya və Rəqəmsal İnkişaf Agentliyi (İRİA / IDDA)",
+        "email": "info@idda.az",
+        "portal": "https://idda.az/"
+      }
+    ]
+  },
+  "directories": {
+    "01_PUBLIC_COPIES": {
+      "description": "Synced copies of all public official CMSS documents (01..08 in PDF, DOCX, MD)",
+      "files": [
+        "01_Muraciet_Erizesi.{pdf,docx,md}",
+        "02_Esasname.{pdf,docx,md}",
+        "03_Teshkilati_Struktur.{pdf,docx,md}",
+        "04_Illik_Fealiyyet_Plani_ve_Sillabus.{pdf,docx,md}",
+        "05_Uzvluk_Formasi.{pdf,docx,md}",
+        "06_Elm_ve_Tedris_Koordinatoru_Vezife_Telimati.{pdf,docx,md}",
+        "07_Teshkilat_ve_Media_Koordinatoru_Vezife_Telimati.{pdf,docx,md}",
+        "08_CMSS_Cari_Veziyyet_Missiya_ve_Inkishaf_Plani_2026.{pdf,docx,md}",
+        "WCU_Bioinformatika_Klubu_Tam_Paket.{pdf,docx,md}"
+      ]
+    },
+    "02_PRIVATE_GOVERNANCE": {
+      "description": "Internal executive reports, coordinator handbook, founder CV, and encrypted Admin Vault Recovery Key (NEVER public)",
+      "files": [
+        "CMSS_Sedre_Iki_Trekli_Sillabus_Hesabati_2026.pdf",
+        "CMSS_Koordinatorlar_Inkishaf_Rehberi_2026.pdf",
+        "Founder_Suleyman_Hajizade_Biography_CV_2026.pdf",
+        "ADMIN_VAULT_RECOVERY_KEY.txt"
+      ]
+    },
+    "03_PARTNERSHIPS": {
+      "description": "All partner correspondence, proposals, official PDFs, and verified brand logos",
+      "subfolders": [
+        "WCU_First_Founding_Partner/",
+        "Bir_Elm_Bir_Konullu/",
+        "Xezer_Universiteti/",
+        "Baki_Dovlet_Universiteti/",
+        "_BRAND_ASSETS/"
+      ]
+    },
+    "04_PROTOCOLS_AND_RESOLUTIONS": {
+      "description": "Official numbered CMSS institutional protocols (Protokol № 01–06 + compiled PDF book)",
+      "files": [
+        "CMSS_Resmi_Protokollar_Toplusu_01_06_2026.pdf",
+        "Protokol_01_Tesis_ve_Baza_Senedler.md",
+        "Protokol_02_Akademik_Heyet_ve_Orientasiya_2026.md",
+        "Protokol_03_Iki_Trekli_Model_ve_Elmi_Dushunce_Prinsipleri.md",
+        "Protokol_04_Terefdashliqlar_ve_Brendinq_Qaydasi.md",
+        "Protokol_05_Arxiv_AI_Davamliiq_ve_Dovlet_Taninmasi.md",
+        "Protokol_06_Kollektiv_Koordinatorlar_Admin_Sifreleme_ve_Simvolsuz_Standart.md"
+      ]
+    },
+    "05_CURRICULUM_EVENTS_AND_SYLLABI": {
+      "description": "Syllabi, lesson notes, slides, brochures, and private event participation CSV rosters",
+      "files": [
+        "Molecular_Docking_Syllabus_12_Weeks_Leyla_Budaqova.docx",
+        "CMSS_Leyla_Budaqova_Molecular_Docking_Brosur.pdf",
+        "CMSS_Molecular_Docking_Ders1_Konspekt.pdf",
+        "CMSS_Molecular_Docking_Ders1_Slaydlar.pdf",
+        "CMSS_Orientasiya_2026_Teqdimat_Slaydlari.pdf",
+        "CMSS_Orientasiya_Gunu_Brosur_2026.pdf",
+        "CMSS_WCU_Telebeler_Ishtirak_Siyahisi.csv",
+        "CMSS_Qeyri_WCU_Telebeler_Ishtirak_Siyahisi.csv"
+      ]
+    },
+    "06_STATE_RECOGNITION_AZ": {
+      "description": "Azerbaijan state recognition legal guide and filing packages (PDF + MD mirrors)",
+      "files": [
+        "01_Azerbaycanda_Resmi_Taninma_Huquqi_Beledci_ve_Unvanlar.{pdf,md}",
+        "02_Edliyye_Nazirliyi_Dovlet_Qeydiyyati_Muraciet_Paketi_2026.{pdf,md}",
+        "03_ETN_ve_EATDA_Resmi_Akademik_Taninma_Muracieti_2026.{pdf,md}"
+      ]
+    }
+  }
+}

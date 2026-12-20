@@ -1,0 +1,108 @@
+{
+  "id": "cmss-scientific-society-portal",
+  "name": "CarboxMol Scientific Society (CMSS)",
+  "short_name": "CMSS",
+  "description": "CarboxMol Scientific Society (CMSS) — Hesablama Struktur Biologiyası, Bioinformatika, Genomika və Süni İntellekt üzrə Beynəlxalq Elmi Cəmiyyət Platforması",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "window-controls-overlay"
+  ],
+  "background_color": "#081216",
+  "theme_color": "#0b161b",
+  "orientation": "any",
+  "lang": "az",
+  "dir": "ltr",
+  "categories": [
+    "education",
+    "science",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "assets/images/cmss_logo.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Canlı Bio-Alət",
+      "short_name": "Bio-Alət",
+      "description": "DNT/RNT və zülal ardıcıllıqlarının canlı analizi",
+      "url": "./index.html#biotools",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Tədris Planı & Sillabus",
+      "short_name": "Sillabus",
+      "description": "İllik akademik fəaliyyət planı və modullar",
+      "url": "./index.html#curriculum",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Rəsmi Sənədlər",
+      "short_name": "Sənədlər",
+      "description": "CarboxMol Scientific Society (CMSS) əsasnaməsi, strukturu və tədris sənədləri",
+      "url": "./index.html#documents",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Üzvlük Müraciəti",
+      "short_name": "Qeydiyyat",
+      "description": "CarboxMol Scientific Society (CMSS) rəsmi üzvlük ərizəsi formu",
+      "url": "./index.html#register",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

@@ -1,0 +1,17 @@
+========================================================================
+CARBOXMOL SCIENTIFIC SOCIETY (CMSS) — PRIVATE ADMIN VAULT RECOVERY KEY
+STRICTLY CONFIDENTIAL — NEVER PUBLISH TO PUBLIC REPOSITORY OR CHAT
+========================================================================
+
+Owner: Suleyman Mehdi oglu Hacizade (@suleimanhajizadeh)
+Algorithm: PBKDF2-HMAC-SHA256 (210,000 iterations) + AES-256-GCM + RSA-OAEP-2048
+Encrypted Vault File: data/admin_vault.enc.json
+Generated At: 2026-12-15
+
+ADMIN_VAULT_MASTER_KEY=CMSS-VAULT-LDSK-348L-ZQ7H-9459
+
+HOW TO USE:
+1. Log into the Admin Panel on https://cmss-org.github.io/ with your Admin account (@suleimanhajizadeh).
+2. Enter the ADMIN_VAULT_MASTER_KEY above in the "Sifreli Melumat Seyfini Ac" box inside Admin Panel.
+3. All members, teachers, coordinators, and chairs logins & decrypted passwords appear in RAM only.
+4. You can rotate/change this Master Key to your own personal passphrase inside Admin Panel anytime.

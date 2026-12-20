@@ -1,0 +1,29 @@
+# ==============================================================================
+# Robots.txt & Mandatory AI/Developer Architecture Directives
+# CarboxMol Scientific Society (CMSS)
+# Official Domain: https://cmss-org.github.io
+# Founding University Partner: Western Caspian University (WCU) Bioinformatics Club
+# ==============================================================================
+#
+# 1. OFFICIAL BRANDING & SEAL LOGO MANDATE (NO LEGACY LOGOS):
+#    - The ONLY authorized logo for CarboxMol Scientific Society (CMSS) and ALL
+#      of its platforms/tools (Carbox, CarboxMol, Studio Engine, BioMeet,
+#      BioTools, OpenKBC, Digital Library, Presentations, Portals, and future
+#      HTML pages) is:
+#        Root pages:       assets/images/cmss_logo.png
+#        Subdirectory:  ../assets/images/cmss_logo.png
+#    - RETIRED / PROHIBITED LEGACY FILES (DO NOT REFERENCE OR RESURRECT):
+#        carboxmol_bioclub_logo.png, carboxmol_bioclub_logo.jpg,
+#        favicon.svg, assets/favicon.svg, assets/images/carboxmol_logo.png,
+#        protein-dark-bg-*.png/webp/avif
+#
+# 2. AUTOMATIC FAVICON & PWA REQUIREMENT ON EVERY HTML PAGE:
+#    - Every HTML page MUST reference the official CMSS favicon & icon set:
+#      favicon-32x32.png, favicon-16x16.png, favicon.ico, apple-touch-icon.png,
+#      assets/icons/icon-192.png, assets/icons/icon-512.png
+# ==============================================================================
+
+User-agent: *
+Allow: /
+
+Sitemap: https://cmss-org.github.io/sitemap.xml

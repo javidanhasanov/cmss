@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <!-- 1. Home / Root Page -->
+  <url>
+    <loc>https://cmss-org.github.io/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="az" href="https://cmss-org.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cmss-org.github.io/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cmss-org.github.io/" />
+    <image:image>
+      <image:loc>https://cmss-org.github.io/assets/images/cmss_logo.png</image:loc>
+      <image:title>CarboxMol Scientific Society (CMSS) Official Seal</image:title>
+      <image:caption>CarboxMol Scientific Society (CMSS) — Computational Structural Biology, Bioinformatics &amp; AI Research Platform</image:caption>
+    </image:image>
+  </url>
+
+  <!-- 2. Bio-Tools (Carbox, CarboxMol, AlphaFold, PyMOL, OpenKBC) -->
+  <url>
+    <loc>https://cmss-org.github.io/biotools/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="az" href="https://cmss-org.github.io/biotools/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cmss-org.github.io/biotools/" />
+    <image:image>
+      <image:loc>https://cmss-org.github.io/assets/images/cmss_logo.png</image:loc>
+      <image:title>CarboxMol Scientific Society (CMSS) — 3D Structural Biology &amp; Bioinformatics Suite</image:title>
+    </image:image>
+  </url>
+
+  <!-- 3. Membership & Registration -->
+  <url>
+    <loc>https://cmss-org.github.io/register/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="az" href="https://cmss-org.github.io/register/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cmss-org.github.io/register/" />
+  </url>
+
+  <!-- 4. 28-Week Academic Curriculum & Syllabus -->
+  <url>
+    <loc>https://cmss-org.github.io/curriculum/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="az" href="https://cmss-org.github.io/curriculum/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cmss-org.github.io/curriculum/" />
+  </url>
+
+  <!-- 5. Official Documents & Statute -->
+  <url>
+    <loc>https://cmss-org.github.io/documents/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="az" href="https://cmss-org.github.io/documents/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cmss-org.github.io/documents/" />
+  </url>
+
+  <!-- 6. Scientific Events, Seminars & Hackathons -->
+  <url>
+    <loc>https://cmss-org.github.io/events/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="az" href="https://cmss-org.github.io/events/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cmss-org.github.io/events/" />
+  </url>
+
+  <!-- 7. International Collaborators & Scientists -->
+  <url>
+    <loc>https://cmss-org.github.io/collaborators/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="az" href="https://cmss-org.github.io/collaborators/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cmss-org.github.io/collaborators/" />
+  </url>
+
+  <!-- 8. BioMeet Live Studio -->
+  <url>
+    <loc>https://cmss-org.github.io/biomeet/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="az" href="https://cmss-org.github.io/biomeet/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cmss-org.github.io/biomeet/" />
+  </url>
+
+  <!-- 9. Official Documents (PDF Indexing) -->
+  <url>
+    <loc>https://cmss-org.github.io/docs/01_Muraciet_Erizesi.pdf</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://cmss-org.github.io/docs/02_Esasname.pdf</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://cmss-org.github.io/docs/03_Teshkilati_Struktur.pdf</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://cmss-org.github.io/docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.pdf</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://cmss-org.github.io/docs/05_Uzvluk_Formasi.pdf</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://cmss-org.github.io/docs/06_Elm_ve_Tedris_Koordinatoru_Vezife_Telimati.pdf</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://cmss-org.github.io/docs/07_Teshkilat_ve_Media_Koordinatoru_Vezife_Telimati.pdf</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+</urlset>

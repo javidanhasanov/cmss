@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="az" data-preserve-seo="true">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prezentasiya: Hesablama Struktur Biologiyası və CarboxMol</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="assets/images/cmss_logo.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <script src="js/seo-responsive-engine.js" defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #030712;
+      color: #f8fafc;
+      overflow: hidden;
+    }
+    .slide {
+      display: none;
+      height: 100vh;
+      width: 100vw;
+    }
+    .slide.active {
+      display: flex;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #2dd4bf 0%, #38bdf8 50%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(45, 212, 191, 0.2);
+    }
+  </style>
+</head>
+<body class="relative select-none">
+
+  <!-- Ambient Glow Background -->
+  <div class="fixed top-0 left-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="fixed bottom-0 right-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+  <!-- Top Progress & Header Bar -->
+  <header class="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-8 py-4 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80 text-xs text-slate-400">
+    <div class="flex items-center gap-3">
+      <img src="assets/images/cmss_logo.png" alt="CarboxMol Scientific Society (CMSS)" class="w-8 h-8 rounded-lg object-cover ring-1 ring-teal-500/40 shadow" />
+      <span class="font-bold text-white tracking-wide">CarboxMol Scientific Society (CMSS)</span>
+      <span class="hidden sm:inline px-2 py-0.5 rounded-full bg-slate-800 text-[10px] text-teal-300 border border-slate-700">Qərbi Kaspi Universiteti</span>
+    </div>
+
+    <!-- Slide Indicators & Controls -->
+    <div class="flex items-center gap-4">
+      <span id="slideCounter" class="font-mono text-teal-400 font-bold">01 / 12</span>
+      <div class="flex items-center gap-1.5">
+        <button onclick="prevSlide()" class="p-1.5 px-3 rounded-lg bg-slate-900 border border-slate-700 hover:border-teal-400 text-slate-300 hover:text-white transition" title="Əvvəlki slayd (<-)">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button onclick="nextSlide()" class="p-1.5 px-3 rounded-lg bg-slate-900 border border-slate-700 hover:border-teal-400 text-slate-300 hover:text-white transition" title="Növbəti slayd (-> / Boşluq)">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <button onclick="toggleFullScreen()" class="p-1.5 px-2.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-teal-400 text-slate-300 hover:text-white transition" title="Tam ekran (F)">
+          <i class="fa-solid fa-expand"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- SLIDE 1: TITUL SLAYDI -->
+  <!-- ========================================================================= -->
+  <section class="slide active flex-col justify-center items-center px-6 sm:px-16 text-center" data-index="1">
+    <div class="max-w-4xl space-y-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/30 text-xs font-bold tracking-wider uppercase">
+        <i class="fa-solid fa-atom text-teal-400"></i> Rəsmi Sessiya Məruzəsi
+      </div>
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
+        Hesablama Struktur Biologiyası və <span class="gradient-text">CarboxMol</span>
+      </h1>
+      <p class="text-base sm:text-xl text-slate-300 font-light max-w-2xl mx-auto leading-relaxed">
+        Azərbaycanda Tələbə Bioinformatika Ekosisteminin Yaradılması və 3D Molekulyar Modelləşdirmə
+      </p>
+
+      <div class="pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-center gap-6 text-sm">
+        <div class="flex items-center gap-3 text-left">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-teal-500 to-indigo-600 p-0.5 shadow-lg">
+            <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center text-teal-300 font-bold">
+              SH
+            </div>
+          </div>
+          <div>
+            <div class="font-extrabold text-white text-base">Süleyman Hacızadə</div>
+            <div class="text-xs text-teal-400">Təsisçi (Yaradıcı), Koordinator və Sistem İdarəçisi</div>
+          </div>
+        </div>
+        <div class="h-8 w-px bg-slate-800 hidden sm:block"></div>
+        <div class="text-left text-xs text-slate-400 space-y-1">
+          <div><i class="fa-solid fa-building-columns text-slate-500 mr-1.5"></i> Qərbi Kaspi Universiteti (Western Caspian University)</div>
+          <div><i class="fa-solid fa-flask-vial text-slate-500 mr-1.5"></i> ETN Molekulyar Biologiya İnstitutu (IMB)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- SLIDE 2: GİRİŞ VƏ QLOBAL PERSPEKTİV -->
+  <!-- ========================================================================= -->
+  <section class="slide flex-col justify-center px-8 sm:px-20 max-w-6xl mx-auto" data-index="2">
+    <div class="space-y-6">
+      <div class="inline-flex items-center gap-2 text-xs font-bold text-teal-400 uppercase tracking-widest">
+        <span>01</span> <span class="h-1 w-8 bg-teal-500/40 rounded-full"></span> <span>Qlobal Kontekst</span>
+      </div>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+        Niyə Hesablama və Struktur Biologiyası?
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+        <div class="glass-card p-6 rounded-2xl space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-dna"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white">1D-dən 3D-yə Keçid</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Genetik ardıcıllıq (A, T, G, C) zülalın yalnız ilkin kodudur. Funksiya və xəstəlik mexanizmləri onun 3D fəza konformasiyasında gizlənir.
+          </p>
+        </div>
+        <div class="glass-card p-6 rounded-2xl space-y-3 border-cyan-500/30">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white">AlphaFold İnqilabı</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Süni intellekt və dərin öyrənmə 50 illik zülal qatlanması problemini həll edərək 200+ milyon zülalın strukturunu tədqiqatçılara təqdim etdi.
+          </p>
+        </div>
+        <div class="glass-card p-6 rounded-2xl space-y-3 border-indigo-500/30">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-capsules"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white">Rəqəmsal Tibb & Dərman</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Hədəfə yönəlmiş dərman molekullarının dizaynı, karsinogenez və genetik mutasiyaların təhlili yalnız hesablama metodları ilə mümkündür.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- SLIDE 3: ELMİ PROBLEM - HƏNDƏSİ DƏQİQLİK -->
+  <!-- ========================================================================= -->
+  <section class="slide flex-col justify-center px-8 sm:px-20 max-w-6xl mx-auto" data-index="3">
+    <div class="space-y-6">
+      <div class="inline-flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-widest">
+        <span>02</span> <span class="h-1 w-8 bg-amber-500/40 rounded-full"></span> <span>Elmi Problem</span>
+      </div>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+        Aktiv Mərkəzlərdə Həndəsi Koordinasiya
+      </h2>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
+        <div class="lg:col-span-7 space-y-4 text-sm text-slate-300 leading-relaxed">
+          <p>
+            Kristalloqrafik strukturlarda fermentlərin aktiv mərkəzləri çox zaman metal ionları və <strong>karboksil qrupları</strong> (Aspartat, Qlutamat) vasitəsilə tənzimlənir.
+          </p>
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+            <div class="font-bold text-white text-xs flex items-center gap-2">
+              <i class="fa-solid fa-triangle-exclamation text-amber-400"></i> Əsas Problem Nədir?
+            </div>
+            <p class="text-xs text-slate-400">
+              Mövcud standart vizualizatorlar ümumi görünüş verir, lakin karboksil oksigenləri ilə qonşu atomlar arasındakı məsafə, bucaq və koordinasiya triadalarını avtomatik həndəsi metrikayla süzgəcdən keçirmir.
+            </p>
+          </div>
+          <p>
+            Bu ehtiyac bizi həm riyazi hesablama aparan <strong>Carbox</strong> mühərrikini, həm də interaktiv 3D mühit olan <strong>CarboxMol</strong>-u yaratmağa sövq etdi.
+          </p>
+        </div>
+        <div class="lg:col-span-5 glass-card p-6 rounded-2xl border-amber-500/30 space-y-3 font-mono text-xs text-slate-300">
+          <div class="text-teal-400 font-bold text-sm mb-2">// Carboxyl Triad Geometry</div>
+          <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+            • Asp / Glu Carboxyl Oxygens (OD1, OD2)<br>
+            • Metal Coordination: Zn²⁺, Mg²⁺, Ca²⁺<br>
+            • Distance Matrix: d ≤ 2.8 Å<br>
+            • Planar Angular Fit: θ ≈ 120°
+          </div>
+          <div class="text-[11px] text-slate-400 pt-2 font-sans">
+            Makromolekulyar koordinatların (PDB / mmCIF) avtomatik riyazi filtrlənməsi.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- SLIDE 4: CARBOX ALƏTİ -->
+  <!-- ========================================================================= -->
+  <section class="slide flex-col justify-center px-8 sm:px-20 max-w-6xl mx-auto" data-index="4">
+    <div class="space-y-6">
+      <div class="inline-flex items-center gap-2 text-xs font-bold text-teal-400 uppercase tracking-widest">
+        <span>03</span> <span class="h-1 w-8 bg-teal-500/40 rounded-full"></span> <span>Hesablama Mühərriki</span>
+      </div>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+        <span class="gradient-text">Carbox:</span> Həndəsi və Fəza Koordinat Analizi
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-3">
+        <div class="glass-card p-6 rounded-2xl space-y-3">
+          <div class="text-teal-400 text-2xl font-black">01</div>
+          <h4 class="font-bold text-white text-base">Riyazi Filtrləmə</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Minlərlə zülal atomu içərisindən yalnız karboksil koordinasiyası formalaşdıran aktiv triadaları riyazi məsafə və bucaq matrisləri ilə dərhal müəyyən edir.
+          </p>
+        </div>
+        <div class="glass-card p-6 rounded-2xl space-y-3">
+          <div class="text-teal-400 text-2xl font-black">02</div>
+          <h4 class="font-bold text-white text-base">Yüksək Dəqiqlik</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            X-ray kristallografiya və Cryo-EM eksperimentlərindən əldə olunmuş atomik koordinatların keyfiyyət və həndəsi konformasiyasını təsdiqləyir.
+          </p>
+        </div>
+        <div class="glass-card p-6 rounded-2xl space-y-3">
+          <div class="text-teal-400 text-2xl font-black">03</div>
+          <h4 class="font-bold text-white text-base">Tədqiqat Baza Çıxışı</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Alimlər və tələbələr üçün struktur analitikasını cədvəl, vektor və həndəsi qrafiklər formatında eksport etmək imkanı təqdim edir.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- SLIDE 5: CARBOXMOL VİZUALİZASİYA MÜHİTİ -->
+  <!-- ========================================================================= -->
+  <section class="slide flex-col justify-center px-8 sm:px-20 max-w-6xl mx-auto" data-index="5">
+    <div class="space-y-6">
+      <div class="inline-flex items-center gap-2 text-xs font-bold text-cyan-400 uppercase tracking-widest">
+        <span>04</span> <span class="h-1 w-8 bg-cyan-500/40 rounded-full"></span> <span>İnteraktiv Platforma</span>
+      </div>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+        <span class="gradient-text">CarboxMol:</span> Veb Əsaslı 3D Makromolekulyar Studiya
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+        <div class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+            <span class="font-bold text-white text-sm"><i class="fa-solid fa-globe text-cyan-400 mr-2"></i> Quraşdırmasız (Zero-Install)</span>
+            <p class="text-slate-400 text-xs">Heç bir ağır proqram quraşdırmadan, birbaşa veb-brauzerdə işləyən WebGL qrafik mühərriki.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+            <span class="font-bold text-white text-sm"><i class="fa-solid fa-cube text-teal-400 mr-2"></i> Çoxlaylı Təsvir Modelləri</span>
+            <p class="text-slate-400 text-xs">Ribbon, Cartoon, Stick, Sphere və elektrostatik səth (Surface) rejimləri arasında anında keçid.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+            <span class="font-bold text-white text-sm"><i class="fa-solid fa-link text-indigo-400 mr-2"></i> PDB & AlphaFold İnteqrasiyası</span>
+            <p class="text-slate-400 text-xs">RCSB PDB və AlphaFold bazalarından 4 hərfli kod və ya UniProt ID ilə strukturların canlı çəkilməsi.</p>
+          </div>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl border-cyan-500/40 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">REAL-TIME WEBGL STUDIO</span>
+            <h4 class="text-base font-extrabold text-white">Struktur Biologiyasının Tələbə Auditoryasına Gətirilməsi</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Tələbə üçün ən böyük maneə çətin quraşdırılan proqramlar və lisenziyalardır. CarboxMol bu baryeri sıfıra endirərək zülal analizini hər bir tələbənin brauzerinə gətirir.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400 font-mono">
+            <span>DNT • CYP1A1 • AKT1 • 1BNA</span>
+            <span class="text-teal-400">FPS: 60 • WebGL 2.0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- SLIDE 6: KLUBUN YARANMASI VƏ WCU TƏSDİQİ -->
+  <!-- ========================================================================= -->
+  <section class="slide flex-col justify-center px-8 sm:px-20 max-w-6xl mx-auto" data-index="6">
+    <div class="space-y-6">
+      <div class="inline-flex items-center gap-2 text-xs font-bold text-emerald-400 uppercase tracking-widest">
+        <span>05</span> <span class="h-1 w-8 bg-emerald-500/40 rounded-full"></span> <span>Təşəbbüsdən İnstituta</span>
+      </div>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+        CarboxMol Scientific Society (CMSS) və Rəsmi Akkreditasiya
+      </h2>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
+        <div class="lg:col-span-8 space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <p class="text-base font-semibold text-white">
+            Tədqiqat alətlərini tələbə hərəkatına çevirmək: Azərbaycanda ilk ixtisaslaşmış tələbə bioinformatika birliyi.
+          </p>
+          <div class="p-5 rounded-2xl bg-gradient-to-r from-emerald-950/40 to-slate-900 border border-emerald-500/40 space-y-2">
+            <div class="flex items-center gap-2 text-emerald-300 font-extrabold text-sm">
+              <i class="fa-solid fa-award text-emerald-400"></i> İlk Böyük Uğurumuz: Qərbi Kaspi Universiteti (WCU) Rəsmi Təsdiqi
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Klubumuzun nizamnaməsi və tədris fəaliyyət proqramı <strong>Qərbi Kaspi Universiteti</strong> tərəfindən rəsmi olaraq təsdiqləndi. Bu, təşəbbüsümüzün universitet səviyyəsində institusional dəstək qazanmasının ən böyük sübutudur.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 text-xs text-slate-400">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800"><i class="fa-solid fa-check text-teal-400 mr-1"></i> Rəsmi Əsasnamə</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800"><i class="fa-solid fa-check text-teal-400 mr-1"></i> Fəaliyyət Planı</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800"><i class="fa-solid fa-check text-teal-400 mr-1"></i> Şəxsi Kabinet Sistemi</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 glass-card p-6 rounded-2xl border-emerald-500/30 text-center space-y-3">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 mx-auto flex items-center justify-center text-3xl shadow-lg">
+            
+          </div>
+          <h4 class="font-bold text-white text-base">Western Caspian University</h4>
+          <p class="text-xs text-slate-400">
+            Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi bazasında innovativ tədris və tədqiqat platforması.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- SLIDE 7: KOLLEKTİV KOORDİNATORLAR ŞURASI İDARƏETMƏ MODELİ (3 KOORDİNATOR) -->
+  <!-- ========================================================================= -->
+  <section class="slide flex-col justify-center px-8 sm:px-20 max-w-6xl mx-auto" data-index="7">
+    <div class="space-y-6">
+      <div class="inline-flex items-center gap-2 text-xs font-bold text-indigo-400 uppercase tracking-widest">
+        <span>06</span> <span class="h-1 w-8 bg-indigo-500/40 rounded-full"></span> <span>Kollektiv İdarəetmə Modeli</span>
+      </div>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+        Kollektiv Konsensus Modeli: <span class="gradient-text">Koordinatorlar Şurası (3 Koordinator)</span>
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-300 max-w-4xl">
+        CMSS-in əsas qərar verən orqanı 3 koordinatorluq Şuradır. Hər bir qərar bütün koordinatorların açıq müzakirəsi, qarşılıqlı dəyərləndirməsi və birgə razılığı əsasında qəbul edilir.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+        <div class="glass-card p-6 rounded-2xl border-cyan-500/40 space-y-3 relative overflow-hidden">
+          <span class="text-[10px] uppercase font-bold tracking-widest text-cyan-400">Koordinator 1 • Təsisçi və Admin</span>
+          <h3 class="text-lg font-extrabold text-white">Təsisçi, Koordinator və Sistem İdarəçisi</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Cəmiyyətin yaradıcısı, şifrəli rəqəmsal portalın və eksklüziv Admin Panelinin idarəçisi, Carbox/CarboxMol elmi infrastrukturunun memarı.
+          </p>
+          <div class="text-[11px] font-mono text-cyan-300">Süleyman Hacızadə</div>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl border-teal-500/40 space-y-3">
+          <span class="text-[10px] uppercase font-bold tracking-widest text-teal-400">Koordinator 2 • Akademik</span>
+          <h3 class="text-lg font-extrabold text-white">Elm və Tədris Koordinatoru</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            İki trekli sillabusun koordinasiyası, BioMeet seminarlarının cədvəli, Journal Club müzakirələri, mentor əlaqələri və laboratoriya tapşırıqlarının izlənməsi.
+          </p>
+          <div class="text-[11px] font-mono text-teal-300">Fatimə Piriyeva</div>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl border-purple-500/40 space-y-3">
+          <span class="text-[10px] uppercase font-bold tracking-widest text-purple-400">Koordinator 3 • İctimaiyyət</span>
+          <h3 class="text-lg font-extrabold text-white">Təşkilat və Media Koordinatoru</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Elmi afişa və posterlərin vizual tərtibatı, LinkedIn və media kanallarının idarəsi, universitetlərarası tələbə kommunikasiyası və tədbir təşkili.
+          </p>
+          <div class="text-[11px] font-mono text-purple-300">Məsumə Dumanlı</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- SLIDE 8: 2 SEMESTRLİK TƏDRİS PROQRAMI -->
+  <!-- ========================================================================= -->
+  <section class="slide flex-col justify-center px-8 sm:px-20 max-w-6xl mx-auto" data-index="8">
+    <div class="space-y-6">
+      <div class="inline-flex items-center gap-2 text-xs font-bold text-teal-400 uppercase tracking-widest">
+        <span>07</span> <span class="h-1 w-8 bg-teal-500/40 rounded-full"></span> <span>Akademik Sillabus</span>
+      </div>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+        2 Semestr, 28 Həftəlik İntensiv Tədris Proqramı
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+        <div class="glass-card p-5 rounded-2xl space-y-3 border-teal-500/30">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-teal-400">PAYIZ SEMESTRİ</span>
+            <span class="text-[10px] text-slate-400 font-mono">14 Həftə</span>
+          </div>
+          <h4 class="font-extrabold text-white text-sm">Baza & Proqramlaşdırma</h4>
+          <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Linux/Bash terminalla iş</li>
+            <li>Python və Biopython əsasları</li>
+            <li>NCBI, UniProt, Ensembl bazaları</li>
+            <li>BLAST ardıcıllıq axtarışı</li>
+          </ul>
+        </div>
+
+        <div class="glass-card p-5 rounded-2xl space-y-3 border-cyan-500/30">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-cyan-400">QIŞ DÜŞƏRGƏSİ</span>
+            <span class="text-[10px] text-slate-400 font-mono">Yanvar</span>
+          </div>
+          <h4 class="font-extrabold text-white text-sm">Laboratoriya & Alimlər</h4>
+          <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>ETN institutlarına ekskursiyalar</li>
+            <li>Beynəlxalq alimlərlə vebinarlar</li>
+            <li>Real xərçəng genomikası datası</li>
+            <li>Qrup layihə planlaması</li>
+          </ul>
+        </div>
+
+        <div class="glass-card p-5 rounded-2xl space-y-3 border-indigo-500/30">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-indigo-400">YAZ SEMESTRİ</span>
+            <span class="text-[10px] text-slate-400 font-mono">14 Həftə</span>
+          </div>
+          <h4 class="font-extrabold text-white text-sm">Omics & 3D Struktur</h4>
+          <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>R & Bioconductor (DESeq2)</li>
+            <li>AlphaFold & PyMOL modelləri</li>
+            <li>CarboxMol 3D laboratoriyası</li>
+            <li>WCU Tələbə Hakatonu (Hackathon)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- SLIDE 9: RƏQƏMSAL ELMİ KİTABXANA VƏ RESURSLAR -->
+  <!-- ========================================================================= -->
+  <section class="slide flex-col justify-center px-8 sm:px-20 max-w-6xl mx-auto" data-index="9">
+    <div class="space-y-6">
+      <div class="inline-flex items-center gap-2 text-xs font-bold text-teal-400 uppercase tracking-widest">
+        <span>08</span> <span class="h-1 w-8 bg-teal-500/40 rounded-full"></span> <span>Elmi Baza</span>
+      </div>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+        Rəqəmsal Kitabxana və Resurslar Bölməsi
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+        <div class="glass-card p-6 rounded-2xl border-indigo-500/30 space-y-3">
+          <div class="flex items-center gap-2 text-indigo-300 font-bold text-sm">
+            <span class="px-2 py-0.5 rounded bg-indigo-500/20 border border-indigo-500/40 text-[10px]">EN</span> Qlobal Açıq Dərsliklər (Rəsmi PDF-lər)
+          </div>
+          <ul class="text-xs text-slate-300 space-y-2">
+            <li><a href="https://batch.libretexts.org/print/Letter/Finished/bio-40877/Full.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-300 underline decoration-indigo-500/40"><strong>Manolis Kellis et al.</strong> — <em>Computational Biology (MIT, 563 s.)</em></a></li>
+            <li><a href="https://batch.libretexts.org/print/Letter/Finished/bio-40832/Full.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-300 underline decoration-indigo-500/40"><strong>Shawn T. O'Neil</strong> — <em>A Primer for Computational Biology (OSU, 201 s.)</em></a></li>
+            <li><a href="https://arxiv.org/pdf/1801.09442" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-300 underline decoration-indigo-500/40"><strong>K.A. Feenstra, S. Abeln</strong> — <em>Structural Bioinformatics (VU, Hub PDF)</em></a></li>
+            <li><a href="https://app.readthedocs.org/projects/a-little-book-of-r-for-bioinformatics/downloads/pdf/latest/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-300 underline decoration-indigo-500/40"><strong>Avril Coghlan</strong> — <em>A Little Book of R for Bioinformatics (193 s.)</em></a></li>
+            <li><a href="https://batch.libretexts.org/print/Letter/Finished/bio-290/Full.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-300 underline decoration-indigo-500/40"><strong>Ross C. Hardison</strong> — <em>Working with Molecular Genetics (Penn State, 356 s.)</em></a></li>
+            <li><a href="https://batch.libretexts.org/print/Letter/Finished/bio-7800/Full.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-300 underline decoration-indigo-500/40"><strong>Kevin Ahern et al.</strong> — <em>Biochemistry Free For All (OSU, 506 s.)</em></a></li>
+          </ul>
+          <p class="text-[11px] text-slate-400 pt-1">
+            MIT, OpenStax, Oregon State, Penn State və VU Amsterdam-ın pulsuz CC BY lisenziyalı birbaşa PDF dərslikləri istifadə olunur.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl border-emerald-500/30 space-y-3">
+          <div class="flex items-center gap-2 text-emerald-300 font-bold text-sm">
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-[10px]">AZ</span> Yerli Ali Məktəb Dərslikləri (Rəsmi PDF-lər)
+          </div>
+          <ul class="text-xs text-slate-300 space-y-2">
+            <li><a href="http://elibrary.bsu.edu.az/files/biologiya/Mikroorqanizmlerin_genetikasi.pdf" target="_blank" class="hover:text-emerald-300 underline decoration-emerald-500/40"><strong>X. Qənbərov, M. Cəfərov, S. Hüseynova</strong> — <em>Mikroorqanizmlərin genetikası (Elm, 2024)</em></a></li>
+            <li><a href="http://elibrary.bsu.edu.az/files/110/N_40.pdf" target="_blank" class="hover:text-emerald-300 underline decoration-emerald-500/40"><strong>S.Q. Həsənova və b.</strong> — <em>Genetika (SDU, 2014)</em></a></li>
+            <li><a href="https://www.adau.edu.az/images/ms_kitabxana/05_08_2021_12_29_46_201_7283701_GENET%C4%B0KA,%20seleksiya%20v%C9%99%20toxum%C3%A7uluq.%20D%C6%8FRSL%C4%B0K%20YEN%C4%B0%20FORMA.pdf" target="_blank" class="hover:text-emerald-300 underline decoration-emerald-500/40"><strong>N.Y. Seyidəliyev</strong> — <em>Genetika, seleksiya və toxumçuluq (ADAU, 2010)</em></a></li>
+            <li><a href="http://elibrary.bsu.edu.az/files/books_aysel/N_362.pdf" target="_blank" class="hover:text-emerald-300 underline decoration-emerald-500/40"><strong>A.Ə. Quliyev, T.H. Həsənov, S.Q. Güləhmədov</strong> — <em>Bioloji kimya (statika, BDU, 2004)</em></a></li>
+            <li><a href="http://elibrary.bsu.edu.az/files/books_aysel/N_-78.pdf" target="_blank" class="hover:text-emerald-300 underline decoration-emerald-500/40"><strong>A.Ə. Quliyev, S.N. Ömərova</strong> — <em>Enzimologiyanın əsasları (2010)</em></a></li>
+            <li><a href="http://elibrary.bsu.edu.az/files/books_aysel/N_361.pdf" target="_blank" class="hover:text-emerald-300 underline decoration-emerald-500/40"><strong>N.M. Yusifov, K.Ş. Daşdəmirov</strong> — <em>Bioloji kimya (2012)</em></a></li>
+          </ul>
+          <p class="text-[11px] text-slate-400 pt-1">
+            Bioinformatika üzrə Azərbaycan dilində fundamental dərslik olmadığı üçün Genetika və Biokimya üzrə real universitet PDF-ləri (BDU/ADAU/SDU) istifadə olunur.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- SLIDE 10: ƏMƏKDAŞLIQLAR VƏ NÖVBƏTİ MƏRHƏLƏ -->
+  <!-- ========================================================================= -->
+  <section class="slide flex-col justify-center px-8 sm:px-20 max-w-6xl mx-auto" data-index="10">
+    <div class="space-y-6">
+      <div class="inline-flex items-center gap-2 text-xs font-bold text-blue-400 uppercase tracking-widest">
+        <span>09</span> <span class="h-1 w-8 bg-blue-500/40 rounded-full"></span> <span>Əməkdaşlıq & Gələcək</span>
+      </div>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+        İnstitusional Körpülər və Universitetlərarası Şəbəkə
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-3">
+        <div class="glass-card p-6 rounded-2xl space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-earth-europe"></i>
+          </div>
+          <h4 class="font-bold text-white text-base">Beynəlxalq Əlaqələr</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Cambridge Universiteti MRC LMB (Prof. Qərib Mürşüdov), Oxford və Kembric alimləri ilə açıq onlayn seminarlar və mentorluq formatı.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-landmark"></i>
+          </div>
+          <h4 class="font-bold text-white text-base">Yerli Elmi İnstitutlar</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            ETN Molekulyar Biologiya və Biotexnologiyalar İnstitutu (IMB), Genetik Ehtiyatlar İnstitutu və Biofizika İnstitutu ilə elmi inteqrasiya.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl space-y-3 border-emerald-500/40">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-users-rays"></i>
+          </div>
+          <h4 class="font-bold text-white text-base">Növbəti Mərhələ</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            WCU-dan sonra BDU, ATU, Xəzər, ADA və digər universitetlərin tələbələrini bir araya gətirən Ümumrespublika Tələbə Şəbəkəsinin formalaşdırılması.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- SLIDE 11: NƏTİCƏ VƏ DƏYƏR -->
+  <!-- ========================================================================= -->
+  <section class="slide flex-col justify-center px-8 sm:px-20 max-w-6xl mx-auto" data-index="11">
+    <div class="space-y-6">
+      <div class="inline-flex items-center gap-2 text-xs font-bold text-teal-400 uppercase tracking-widest">
+        <span>10</span> <span class="h-1 w-8 bg-teal-500/40 rounded-full"></span> <span>Nəticə</span>
+      </div>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+        Elmi Potensialın Gənclərə Əlçatan Edilməsi
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+        <div class="p-6 rounded-2xl bg-gradient-to-br from-teal-950/40 to-slate-900 border border-teal-500/30 space-y-3">
+          <h4 class="text-base font-bold text-teal-300"><i class="fa-solid fa-check-double mr-2"></i> Real Tələbə Təcrübəsi</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Tələbələr yalnız dərslik oxumur; öz fərdi tələbə kabinetində Python skriptləri yazır, Z-score analizləri aparır, 3D zülal-liqand qarşılıqlı təsirlərini vizual tədqiq edir.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-gradient-to-br from-indigo-950/40 to-slate-900 border border-indigo-500/30 space-y-3">
+          <h4 class="text-base font-bold text-indigo-300"><i class="fa-solid fa-rocket mr-2"></i> Qlobal Rəqabət Qabiliyyəti</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Məqsədimiz tələbələrimizi beynəlxalq hakatonlara, magistratura və doktorantura proqramlarına güclü praktiki portfoliolarla hazırlamaqdır.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- SLIDE 12: TƏŞƏKKÜR VƏ ƏLAQƏ -->
+  <!-- ========================================================================= -->
+  <section class="slide flex-col justify-center items-center px-6 sm:px-16 text-center" data-index="12">
+    <div class="max-w-3xl space-y-6">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-teal-500 to-indigo-600 p-0.5 mx-auto shadow-xl">
+        <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center text-2xl">
+          
+        </div>
+      </div>
+      <h2 class="text-3xl sm:text-5xl font-black text-white">
+        Diqqətiniz üçün <span class="gradient-text">Təşəkkürlər!</span>
+      </h2>
+      <p class="text-sm sm:text-base text-slate-300">
+        Suallarınızı, təkliflərinizi və əməkdaşlıq fikirlərinizi dinləməkdən məmnun olaram.
+      </p>
+
+      <div class="glass-card p-6 rounded-2xl max-w-lg mx-auto text-xs space-y-2 text-left font-mono">
+        <div class="flex items-center gap-2 text-slate-300">
+          <i class="fa-solid fa-globe text-teal-400 w-5"></i>
+          <span>cmss-org.github.io</span>
+        </div>
+        <div class="flex items-center gap-2 text-slate-300">
+          <i class="fa-solid fa-envelope text-cyan-400 w-5"></i>
+          <span>suleyman.hacizade.232bioing@wcu.edu.az</span>
+        </div>
+        <div class="flex items-center gap-2 text-slate-300">
+          <i class="fa-brands fa-github text-slate-400 w-5"></i>
+          <span>github.com/SuleimanHajizadeh</span>
+        </div>
+      </div>
+
+      <div class="pt-4 text-xs text-slate-500">
+        Klaviatura ilə idarə: <- Əvvəlki | -> Növbəti | F Tam Ekran
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 12;
+
+    function showSlide(index) {
+      if (index < 1) index = 1;
+      if (index > totalSlides) index = totalSlides;
+      currentSlide = index;
+
+      document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+      const activeSlide = document.querySelector(`.slide[data-index="${currentSlide}"]`);
+      if (activeSlide) activeSlide.classList.add('active');
+
+      const counter = document.getElementById('slideCounter');
+      if (counter) counter.innerText = (currentSlide < 10 ? '0' : '') + currentSlide + ' / ' + totalSlides;
+    }
+
+    function nextSlide() { showSlide(currentSlide + 1); }
+    function prevSlide() { showSlide(currentSlide - 1); }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        prevSlide();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullScreen();
+      } else if (e.key === 'Home') {
+        showSlide(1);
+      } else if (e.key === 'End') {
+        showSlide(totalSlides);
+      }
+    });
+  </script>
+</body>
+</html>
