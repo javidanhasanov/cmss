@@ -1,8 +1,8 @@
 {
-  "version": "5.1.2",
-  "build": "20261220-cmss-v512-biomeet-multiuser-modal-ghost-fix",
-  "timestamp": 1797780000000,
+  "version": "5.1.3",
+  "build": "20261220-cmss-v513-biomeet-20p-1hr-endurance-hardening",
+  "timestamp": 1797783600000,
   "organization": "CarboxMol Scientific Society (CMSS)",
   "domain": "https://cmss-org.github.io/",
-  "description": "CarboxMol Scientific Society (CMSS) v5.1.2 — BioMeet Pro kanonik otaq eslesdirilmesi, per-broker hello ve QoS 1 kontrol mesajlari, sinxron bye ve ownerKey ghost/eks temizlemesi, yeni pencerede iframe baglanmasi ve unclosed collabProposeModal (scheduleMeetingModal) duzelisi"
+  "description": "CarboxMol Scientific Society (CMSS) v5.1.3 — BioMeet Pro 20-100 istirakci ve 1 saat+ davamliliq optimizasiyasi (adaptiv ekran paylasimi bitreyti, desktop-first ve visibility-aware role secimi, imtiyazli rol sehne ustunluyu, WebAudio ve chat DOM yaddas mehdudiyyeti, 1080p/1Mbps REC qorumasi ve STUN/TURN 80/443 ehtiyat kanali)"
 }

@@ -503,8 +503,8 @@
 
       const recOptions = {};
       if (format.mime) recOptions.mimeType = format.mime;
-      if (type === 'video') recOptions.videoBitsPerSecond = 2_500_000;
-      recOptions.audioBitsPerSecond = 128_000;
+      if (type === 'video') recOptions.videoBitsPerSecond = 1_050_000;
+      recOptions.audioBitsPerSecond = 64_000;
 
       let recorder;
       try {
@@ -542,7 +542,7 @@
         }
       };
 
-      recorder.start(1000);
+      recorder.start(2000);
       this.isRecording = true;
 
       if (typeof onTick === 'function') onTick('00:00:00', 0);
@@ -577,7 +577,9 @@
         displayStream = await navigator.mediaDevices.getDisplayMedia({
           video: {
             displaySurface: 'browser',
-            frameRate: { ideal: 24, max: 30 },
+            frameRate: { ideal: 20, max: 24 },
+            width: { max: 1920 },
+            height: { max: 1080 },
             cursor: 'always'
           },
           audio: true,
@@ -661,8 +663,8 @@
 
       const recOptions = {};
       if (format.mime) recOptions.mimeType = format.mime;
-      if (type === 'video') recOptions.videoBitsPerSecond = 2_500_000;
-      recOptions.audioBitsPerSecond = 128_000;
+      if (type === 'video') recOptions.videoBitsPerSecond = 1_050_000;
+      recOptions.audioBitsPerSecond = 64_000;
 
       let recorder;
       try {
@@ -712,7 +714,7 @@
         }
       };
 
-      recorder.start(1000);
+      recorder.start(2000);
       this.isRecording = true;
 
       if (typeof onTick === 'function') onTick('00:00:00', 0);

@@ -1,7 +1,7 @@
-// CarboxMol Scientific Society (CMSS) - PWA Service Worker (v5.1.2 Native BioMeet Pro Multi-User, Ghost & Modal Fix)
-// Versiya: 5.1.2
+// CarboxMol Scientific Society (CMSS) - PWA Service Worker (v5.1.3 Native BioMeet Pro 20-100p 1-Hour Endurance Hardening)
+// Versiya: 5.1.3
 
-const CACHE_VERSION = 'cmss-scientific-society-v5.1.2';
+const CACHE_VERSION = 'cmss-scientific-society-v5.1.3';
 const CORE_CACHE = `core-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 

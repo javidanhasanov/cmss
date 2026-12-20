@@ -3486,6 +3486,9 @@
       const MESH_THRESHOLD = 10;
       const PRESENCE_INTERVAL_MS = 8000;
       const PEER_TIMEOUT_MS = 25000;
+      const IS_MOBILE_CLIENT =
+        /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') ||
+        (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent || '') && ((window.screen && window.screen.width) || 1280) < 1024);
 
       const DEFAULT_WSS_BROKERS = [
         { name: 'EMQX Global', url: 'wss://broker.emqx.io:8084/mqtt' },
@@ -4466,7 +4469,8 @@
           hand: false,
           handTs: 0,
           onStage: true,
-          speaking: false
+          speaking: false,
+          tabHidden: false
         },
 
         // Moderation & session bans
@@ -4502,6 +4506,7 @@
         disconnectTimer: null,
         iceBatchBuffers: new Map(),
         topologyTimer: null,
+        visibilityTimer: null,
         uiRefreshRaf: null,
         pendingUiRefresh: { stage: false, roster: false },
 
@@ -4760,6 +4765,8 @@
          ---------------------------------------------------------------------- */
       let audioCtx = null;
       let micAnalyserInterval = null;
+      let micAnalyserSource = null;
+      let micAnalyserNode = null;
 
       function ensureAudioContext() {
         if (!audioCtx) {
@@ -4818,11 +4825,23 @@
         } catch (_) {}
       }
 
-      function attachLocalMicMeter(stream) {
+      function disconnectMicMeterNodes() {
         if (micAnalyserInterval) {
           clearInterval(micAnalyserInterval);
           micAnalyserInterval = null;
         }
+        if (micAnalyserSource) {
+          try { micAnalyserSource.disconnect(); } catch (_) {}
+          micAnalyserSource = null;
+        }
+        if (micAnalyserNode) {
+          try { micAnalyserNode.disconnect(); } catch (_) {}
+          micAnalyserNode = null;
+        }
+      }
+
+      function attachLocalMicMeter(stream) {
+        disconnectMicMeterNodes();
         const audioTracks = stream ? stream.getAudioTracks() : [];
         if (!audioTracks.length) {
           if ($('lobbyVuBar')) $('lobbyVuBar').style.width = '0%';
@@ -4836,6 +4855,8 @@
           const analyser = ctx.createAnalyser();
           analyser.fftSize = 256;
           src.connect(analyser);
+          micAnalyserSource = src;
+          micAnalyserNode = analyser;
           const bins = new Uint8Array(analyser.frequencyBinCount);
 
           micAnalyserInterval = setInterval(() => {
@@ -5045,9 +5066,11 @@
       function getIceServers() {
         const servers = [
           { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'stun:stun1.l.google.com:19302' },
           { urls: 'stun:stun.cloudflare.com:3478' },
           {
             urls: [
+              'turn:openrelay.metered.ca:80',
               'turn:openrelay.metered.ca:443',
               'turn:openrelay.metered.ca:443?transport=tcp',
               'turns:openrelay.metered.ca:443?transport=tcp'
@@ -5284,7 +5307,9 @@
           hand: Boolean(state.me.hand),
           handTs: state.me.handTs || 0,
           onStage: Boolean(state.me.onStage),
-          roomMode: state.configuredMode
+          roomMode: state.configuredMode,
+          isMobile: IS_MOBILE_CLIENT,
+          tabHidden: Boolean(state.me.tabHidden)
         };
       }
 
@@ -5356,7 +5381,14 @@
             desiredLinks.set(p.id, { sendOwnMedia: true, relayStageToChild: false });
           }
         } else {
-          const stageCandidates = all.filter((p) => p.onStage || p.screen);
+          const stageCandidates = all
+            .filter((p) => p.onStage || p.screen)
+            .sort((a, b) =>
+              (Number(Boolean(b.screen)) - Number(Boolean(a.screen))) ||
+              (Number(isPrivilegedRole(b.cmssRole)) - Number(isPrivilegedRole(a.cmssRole))) ||
+              (a.joinTs - b.joinTs) ||
+              a.id.localeCompare(b.id)
+            );
           const stagePeers = stageCandidates.slice(0, MAX_STAGE_SPEAKERS);
           for (const p of all) {
             if (p.screen && !stagePeers.some((s) => s.id === p.id)) {
@@ -5372,9 +5404,15 @@
           }
 
           const audiencePeers = all.filter((p) => !stageIds.has(p.id));
-          const relayPeers = audiencePeers.slice(0, RELAY_FANOUT_K);
+          const targetRelayCount = audiencePeers.length <= 4
+            ? audiencePeers.length
+            : Math.min(RELAY_FANOUT_K, Math.max(3, Math.ceil(audiencePeers.length / 4)));
+          const relayRank = (p) => (p.isMobile ? 2 : 0) + (p.tabHidden ? 1 : 0);
+          const relayPeers = [...audiencePeers]
+            .sort((a, b) => (relayRank(a) - relayRank(b)) || (a.joinTs - b.joinTs) || a.id.localeCompare(b.id))
+            .slice(0, targetRelayCount);
           const relayIds = new Set(relayPeers.map((p) => p.id));
-          const level2Peers = audiencePeers.slice(RELAY_FANOUT_K);
+          const level2Peers = audiencePeers.filter((p) => !relayIds.has(p.id));
 
           if (stageIds.has(state.myId)) {
             state.myRoleInTree = 'stage';
@@ -6003,14 +6041,26 @@
           }
           const sSender = link.ownSenders.screenVideo;
           if (sSender && sSender.track && typeof sSender.getParameters === 'function') {
-            const sKey = `${sSender.track.id}:1150000:20`;
+            let maxScreenBps = 1150000;
+            let maxScreenFps = 20;
+            if (peerLinkCount >= 9 || totalParticipants > 15) {
+              maxScreenBps = 440000;
+              maxScreenFps = 12;
+            } else if (peerLinkCount >= 6) {
+              maxScreenBps = 580000;
+              maxScreenFps = 14;
+            } else if (peerLinkCount >= 3) {
+              maxScreenBps = 800000;
+              maxScreenFps = 16;
+            }
+            const sKey = `${sSender.track.id}:${maxScreenBps}:${maxScreenFps}`;
             if (link._appliedScreenBitrateKey !== sKey) {
               link._appliedScreenBitrateKey = sKey;
               try {
                 const params = sSender.getParameters();
                 if (!params.encodings || !params.encodings.length) params.encodings = [{}];
-                params.encodings[0].maxBitrate = 1150000;
-                params.encodings[0].maxFramerate = 20;
+                params.encodings[0].maxBitrate = maxScreenBps;
+                params.encodings[0].maxFramerate = maxScreenFps;
                 params.degradationPreference = 'maintain-resolution';
                 sSender.setParameters(params).catch(() => {});
               } catch (_) {}
@@ -6130,7 +6180,11 @@
               !prev ||
               prev.onStage !== nextUser.onStage ||
               prev.screen !== nextUser.screen ||
-              prev.roomMode !== nextUser.roomMode;
+              prev.roomMode !== nextUser.roomMode ||
+              (state.activeTopology === 'conference' && (
+                Boolean(prev.isMobile) !== Boolean(nextUser.isMobile) ||
+                Boolean(prev.tabHidden) !== Boolean(nextUser.tabHidden)
+              ));
             const uiChanged = topologyChanged ||
               prev.name !== nextUser.name ||
               prev.mic !== nextUser.mic ||
@@ -6557,10 +6611,7 @@
       }
 
       function stopLocalCameraAndMic() {
-        if (micAnalyserInterval) {
-          clearInterval(micAnalyserInterval);
-          micAnalyserInterval = null;
-        }
+        disconnectMicMeterNodes();
         if (state.localAudioTrack) {
           try { state.localAudioTrack.stop(); } catch (_) {}
           state.localAudioTrack = null;
@@ -6729,7 +6780,12 @@
 
         try {
           const scrStream = await navigator.mediaDevices.getDisplayMedia({
-            video: { cursor: 'always', frameRate: { ideal: 20, max: 30 } },
+            video: {
+              cursor: 'always',
+              frameRate: { ideal: 16, max: 24 },
+              width: { max: 1920 },
+              height: { max: 1080 }
+            },
             audio: true
           });
 
@@ -7492,6 +7548,7 @@
         const locale = state.lang === 'az' ? 'az-AZ' : 'en-US';
         const timeStr = new Date(ts).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
         state.chatHistory.push({ author: system ? t('chat.systemLabel') : author, text, timeStr });
+        if (state.chatHistory.length > 1000) state.chatHistory.shift();
 
         const div = document.createElement('div');
         if (system) {
@@ -7510,6 +7567,9 @@
         }
 
         box.appendChild(div);
+        while (box.children.length > 250) {
+          box.removeChild(box.firstElementChild);
+        }
         box.scrollTop = box.scrollHeight;
       }
 
@@ -7617,24 +7677,35 @@
         try {
           showToast(t('toast.recPickTab'));
           const captureStream = await navigator.mediaDevices.getDisplayMedia({
-            video: { frameRate: 24 },
+            video: {
+              frameRate: { ideal: 20, max: 24 },
+              width: { max: 1920 },
+              height: { max: 1080 }
+            },
             audio: true
           });
 
           const ctx = ensureAudioContext();
+          const recNodes = [];
           let finalStream = captureStream;
           if (ctx) {
             const dest = ctx.createMediaStreamDestination();
             if (state.localAudioTrack && state.localAudioTrack.readyState === 'live') {
-              ctx.createMediaStreamSource(new MediaStream([state.localAudioTrack])).connect(dest);
+              const n = ctx.createMediaStreamSource(new MediaStream([state.localAudioTrack]));
+              n.connect(dest);
+              recNodes.push(n);
             }
             for (const s of state.remoteCameraStreams.values()) {
               if (s.getAudioTracks().length) {
-                ctx.createMediaStreamSource(new MediaStream([s.getAudioTracks()[0]])).connect(dest);
+                const n = ctx.createMediaStreamSource(new MediaStream([s.getAudioTracks()[0]]));
+                n.connect(dest);
+                recNodes.push(n);
               }
             }
             if (captureStream.getAudioTracks().length) {
-              ctx.createMediaStreamSource(new MediaStream([captureStream.getAudioTracks()[0]])).connect(dest);
+              const n = ctx.createMediaStreamSource(new MediaStream([captureStream.getAudioTracks()[0]]));
+              n.connect(dest);
+              recNodes.push(n);
             }
             const tracks = [...captureStream.getVideoTracks(), ...dest.stream.getAudioTracks()];
             finalStream = new MediaStream(tracks);
@@ -7645,7 +7716,16 @@
             ? 'video/webm;codecs=vp9,opus'
             : 'video/webm';
 
-          const recorder = new MediaRecorder(finalStream, { mimeType: mime });
+          let recorder;
+          try {
+            recorder = new MediaRecorder(finalStream, {
+              mimeType: mime,
+              videoBitsPerSecond: 1000000,
+              audioBitsPerSecond: 64000
+            });
+          } catch (_) {
+            recorder = new MediaRecorder(finalStream, { mimeType: mime });
+          }
           state.mediaRecorder = recorder;
 
           recorder.ondataavailable = (e) => {
@@ -7654,11 +7734,15 @@
 
           recorder.onstop = () => {
             captureStream.getTracks().forEach((tr) => tr.stop());
+            recNodes.forEach((n) => {
+              try { n.disconnect(); } catch (_) {}
+            });
             if (recBadge) recBadge.classList.add('hidden');
             updateRecordButtonUI();
 
             if (state.recordedChunks.length > 0) {
               const blob = new Blob(state.recordedChunks, { type: 'video/webm' });
+              state.recordedChunks = [];
               const url = URL.createObjectURL(blob);
               const a = document.createElement('a');
               a.href = url;
@@ -7673,7 +7757,7 @@
             if (recorder.state !== 'inactive') recorder.stop();
           };
 
-          recorder.start(1000);
+          recorder.start(2000);
           if (recBadge) recBadge.classList.remove('hidden');
           updateRecordButtonUI();
         } catch (_) {}
@@ -7883,6 +7967,7 @@
         if (state.cleanupTimer) { clearInterval(state.cleanupTimer); state.cleanupTimer = null; }
         if (state.clockTimer) { clearInterval(state.clockTimer); state.clockTimer = null; }
         if (state.topologyTimer) { clearTimeout(state.topologyTimer); state.topologyTimer = null; }
+        if (state.visibilityTimer) { clearTimeout(state.visibilityTimer); state.visibilityTimer = null; }
         if (state.uiRefreshRaf) { cancelAnimationFrame(state.uiRefreshRaf); state.uiRefreshRaf = null; }
         clearAllIceBatchTimers();
 
@@ -8548,6 +8633,24 @@
           if (state.inMeeting) {
             sendSyncBye();
           }
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (state.visibilityTimer) {
+            clearTimeout(state.visibilityTimer);
+            state.visibilityTimer = null;
+          }
+          state.visibilityTimer = setTimeout(() => {
+            state.visibilityTimer = null;
+            const nextHidden = Boolean(document.hidden);
+            if (nextHidden !== Boolean(state.me.tabHidden)) {
+              state.me.tabHidden = nextHidden;
+              if (state.inMeeting && state.activeTopology === 'conference') {
+                broadcastPresence('presence');
+                scheduleTopologyRecompute();
+              }
+            }
+          }, 4500);
         });
       }
 
