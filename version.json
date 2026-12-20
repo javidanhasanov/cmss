@@ -1,8 +1,8 @@
 {
-  "version": "5.1.0",
-  "build": "20261220-cmss-v510-native-biomeet-pro",
-  "timestamp": 1797772800000,
+  "version": "5.1.1",
+  "build": "20261220-cmss-v511-biomeet-pro-perf-crash-fix",
+  "timestamp": 1797776400000,
   "organization": "CarboxMol Scientific Society (CMSS)",
   "domain": "https://cmss-org.github.io/",
-  "description": "CarboxMol Scientific Society (CMSS) v5.1.0 — Daxili BioMeet Pro (AES-256 E2EE, 100 neferlik video konfrans, Jitsi evezleyicisi), avtomatik kilidli CMSS istifadeci adi, muellim ve koordinatorlar ucun moderasiya ve gorushden cixarma (kick/ban) sistemi"
+  "description": "CarboxMol Scientific Society (CMSS) v5.1.1 — BioMeet Pro donma ve cokme probleminin tam helli (MutationObserver sonsuz mikrotask dovresinin legvi, ani 0-gozleme auto-join, 360p balansli default, AES-GCM on-filtrleme, ICE batching, rAF UI coalescing, memoized passport ve GPU backdrop-blur optimizasiyasi)"
 }

@@ -2038,6 +2038,13 @@ html[data-perf-tier="lite"] .gradient-blob {
   }
 }
 
+/* Disable expensive GPU backdrop-blur re-rasterization behind live WebRTC video */
+.biomeet-live-active .glass-panel {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(8, 17, 20, 0.96) !important;
+}
+
 
 
 

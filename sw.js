@@ -1,7 +1,7 @@
-// CarboxMol Scientific Society (CMSS) - PWA Service Worker (v5.1.0 Native BioMeet Pro, Encrypted Vault & Zero-Symbol Standard)
-// Versiya: 5.1.0
+// CarboxMol Scientific Society (CMSS) - PWA Service Worker (v5.1.1 Native BioMeet Pro Perf & Crash Fix)
+// Versiya: 5.1.1
 
-const CACHE_VERSION = 'cmss-scientific-society-v5.1.0';
+const CACHE_VERSION = 'cmss-scientific-society-v5.1.1';
 const CORE_CACHE = `core-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 
@@ -89,6 +89,9 @@ self.addEventListener('fetch', (event) => {
   }
 
   const url = new URL(request.url);
+  if (!url.protocol.startsWith('http')) {
+    return;
+  }
   const isSameOrigin = url.origin === self.location.origin;
 
   // Real-time bulud sinxronizasiya şini (ntfy.sh), BioMeet Pro MQTT brokerləri, SSE axınları və API sorğuları HEÇ VAXT keşlənməməlidir!

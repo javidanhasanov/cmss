@@ -184,13 +184,26 @@
     syncActorPassport() {
       const actor = this.getCurrentActor();
       if (!actor.authenticated || !actor.ownerKey) {
+        this._cachedPassport = null;
         try {
           localStorage.removeItem(PASSPORT_STORAGE_KEY);
           sessionStorage.removeItem(PASSPORT_STORAGE_KEY);
         } catch (e) {}
         return null;
       }
-      const issuedAt = Date.now();
+      const now = Date.now();
+      if (
+        this._cachedPassport &&
+        this._cachedPassport.actor &&
+        this._cachedPassport.actor.ownerKey === actor.ownerKey &&
+        this._cachedPassport.actor.role === actor.role &&
+        this._cachedPassport.actor.username === actor.username &&
+        this._cachedPassport.actor.fullName === actor.fullName &&
+        (this._cachedPassport.expiresAt - now) > (6 * 60 * 60 * 1000)
+      ) {
+        return this._cachedPassport;
+      }
+      const issuedAt = now;
       const expiresAt = issuedAt + (12 * 60 * 60 * 1000);
       const safeActor = {
         authenticated: true,
@@ -209,6 +222,7 @@
         expiresAt,
         sig: signPassportPayload(payload)
       };
+      this._cachedPassport = passport;
       try {
         localStorage.setItem(PASSPORT_STORAGE_KEY, JSON.stringify(passport));
       } catch (e) {}

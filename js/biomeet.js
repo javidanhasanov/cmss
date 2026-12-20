@@ -116,6 +116,8 @@
       this._initialized = false;
       this._eventsBound = false;
       this._pendingModalMode = 'direct';
+      this._mountedBioMeetUrl = '';
+      this._lastLiveBannerSig = '';
     }
 
     get peers() {
@@ -402,14 +404,25 @@
       const frame = document.getElementById('biomeetEmbeddedJitsiFrame');
       const launchCard = document.getElementById('biomeetLaunchHeroCard');
       const label = document.getElementById('biomeetEmbeddedRoomLabel');
+      const studio = document.getElementById('localStudioContainer');
       if (!box || !frame) {
         global.open(url, '_blank', 'noopener,noreferrer');
         return;
       }
       if (label) label.innerText = roomName || 'BioMeet Pro';
+      if (!box.classList.contains('hidden') && this._mountedBioMeetUrl === url) {
+        return;
+      }
+      if (!box.classList.contains('hidden') && frame.contentWindow && this._mountedBioMeetUrl && this._mountedBioMeetUrl !== url) {
+        try {
+          frame.contentWindow.postMessage({ type: 'CMSS_BIOMEET_FORCE_LEAVE' }, global.location.origin);
+        } catch (e) {}
+      }
+      this._mountedBioMeetUrl = url;
       frame.src = url;
       box.classList.remove('hidden');
       if (launchCard) launchCard.classList.add('hidden');
+      if (studio) studio.classList.add('biomeet-live-active');
     }
 
     _mountEmbeddedJitsiIframe(url) {
@@ -420,6 +433,9 @@
       const box = document.getElementById('biomeetEmbeddedIframeContainer');
       const frame = document.getElementById('biomeetEmbeddedJitsiFrame');
       const launchCard = document.getElementById('biomeetLaunchHeroCard');
+      const studio = document.getElementById('localStudioContainer');
+      this._mountedBioMeetUrl = '';
+      if (studio) studio.classList.remove('biomeet-live-active');
       if (frame) {
         if (notifyFrame && frame.contentWindow) {
           try {
@@ -1167,7 +1183,8 @@
         this.links.adoptSession(selectedRoom.id, freshSession.sessionId, 'new-meeting');
         this.activeMeeting = newMeeting;
         this.broadcastLiveMeetingStart(newMeeting);
-        this.joinActiveLiveMeeting(newMeeting.id);
+        if (typeof global.navigateTo === 'function') global.navigateTo('biomeet');
+        this.openLiveBioMeetRoom(selectedRoom.id, newMeeting);
         if (typeof global.showToast === 'function') {
           global.showToast(`"${title}" yeni dinamik otaq linki ilə başladı!`, 'success');
         }
@@ -1208,7 +1225,8 @@
       this.broadcastLiveMeetingStart(m);
       this.renderMeetings();
       this.renderRoomsList();
-      this.joinActiveLiveMeeting(m.id);
+      if (typeof global.navigateTo === 'function') global.navigateTo('biomeet');
+      this.openLiveBioMeetRoom(m.roomId || this.currentRoom.id, m);
     }
 
     // ==========================================
@@ -1741,6 +1759,12 @@
 
     checkAndSyncLiveMeetingState() {
       const liveMeeting = this.getActiveLiveMeeting();
+      const sig = liveMeeting
+        ? `${liveMeeting.id}:${liveMeeting.title}:${liveMeeting.room}:${liveMeeting.attendeesCount}:${this.bannerDismissedMeetingId || ''}`
+        : 'none';
+      if (sig === this._lastLiveBannerSig) return;
+      this._lastLiveBannerSig = sig;
+
       const banner = document.getElementById('globalLiveMeetingBanner');
       const navDot = document.getElementById('navBioMeetPulseDot');
       const navBadge = document.getElementById('navBioMeetLiveBadge');
