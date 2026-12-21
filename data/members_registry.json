@@ -1,11 +1,11 @@
 {
   "registryVersion": "3.0.0",
-  "lastUpdated": "2026-12-15T04:44:17.099Z",
+  "lastUpdated": "2026-12-21T11:27:42.136Z",
   "approvedBy": "CMSS Koordinatorlar Şurası (Sistem İdarəçisi: Süleyman Hacızadə)",
   "autoSyncEnabled": true,
   "totalApprovedMembers": 91,
   "totalApplications": 91,
-  "totalPendingApplications": 0,
+  "totalPendingApplications": 4,
   "totalTeachers": 4,
   "members": [
     {
@@ -6893,7 +6893,179 @@
       "loginHash": "ec8b25745ddbfc96335815d71fa477e521fad59f555ccb55efa06b2ad13a80d5"
     }
   ],
-  "pendingApplications": [],
+  "pendingApplications": [
+    {
+      "id": "app-1797852222553",
+      "memberId": "mem-1797852222349",
+      "isTeacher": false,
+      "fullName": "Tə rlan Soltanli (Nəriman)",
+      "email": "tarlansoltanli2009@gmail.com",
+      "phone": "+994 55 216 91 04",
+      "profileUrl": "",
+      "faculty": "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      "major": "informasiya tehlukesizliyi",
+      "course": "Bakalavr (I kurs)",
+      "studyLang": "İngilis bölməsi",
+      "gpa": "",
+      "username": "tərlan",
+      "password": "",
+      "authSalt": "cadcf5aa275ed092889fc2cabe32b743",
+      "authHash": "37944fd0611f9b2d09c5a883200e3178c6496fb8bf13f6df7e257031ac1d4d50",
+      "loginHash": "6b903ab79c381418168a3c2d8d6d7c8b5d4498307efe827b6bc0f85c130720f9",
+      "encVault": {
+        "v": 2,
+        "alg": "RSA-OAEP-2048+AES-256-GCM",
+        "wk": "gD46Yb1h6excTuWcdyKURJttV6DnnZM+TwlBBFv1cGRTj9286mg+GgkUOmb/8Wk33kUNqq78cA7znSr94viSOfUtmEWUdHbO5SS/hWYLMYeI13NqZacoyYhMXGjlapXI0muY3PqLZkR5KXg4GSO+J07s5aKkrL7K+TB2LTCvvl71yhTUzvyectvRvdAPVdStIr+tvdhDtwzN7j/RnwONYjBv+5X/wEod/LHjlQY+id+kBXH4aUcyPp3yHhCbCl8SggQVot+JjjYXsYWlVeRPy+7zSP5t1fnBbN7uixn2Y3kQH5seAETsczYDQNns3V9bfDnGKega/jki+w7bO2jrFA==",
+        "iv": "Je7ajLepSvGbCcwA",
+        "ct": "qO4XuTMViv3YV29+ivy9/oZxlgOVsGzkoi1wHlomxzh4K8wzSR2R1RgA/18t1tE0iNCHnAVXAEnDQIPKhhTBGMSBOmT3Mkn4bjd9MNU5NKJIaj7QHbm4YDr1MAWAfHjA+guTCgO6QTdLaTZ3oGTxPF/fvMHXuiAW3kNPQopQOnwpcYhuTlzPNt2Vk7op9/HD60kGGkj9QgfpTXk52NA33AwjHnqSQn6wBLoESOFZsy+WffUXFDmlNUWFn/FtUf89hwpK6fKTnUG94awApzdtI9eSglmAg7+y7Q=="
+      },
+      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+      "tools": [],
+      "bioTools": [],
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Struktur Biologiyası və Dərman Dizaynı"
+      ],
+      "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
+      "weeklyTime": "Həftədə 2–4 saat",
+      "motivation": "her cur proqramlasdirma oyretmeyiviz",
+      "yearGoal": "",
+      "dateApplied": "2026-12-21",
+      "status": "Gözləyir",
+      "regRoleType": "student"
+    },
+    {
+      "id": "app-1797843087547",
+      "memberId": "mem-1797843087100",
+      "isTeacher": false,
+      "fullName": "Renat Abbaszadə (Fuad)",
+      "email": "renatabbasoff@gmail.com",
+      "phone": "+994776160905",
+      "profileUrl": "",
+      "faculty": "Bakı Mühəndislik Universiteti (BMU)",
+      "major": "Biotexnologiya",
+      "course": "Bakalavr (III kurs)",
+      "studyLang": "Azərbaycan bölməsi",
+      "gpa": "",
+      "username": "renat_abbasoff",
+      "password": "",
+      "authSalt": "64faf236194f1809eca3dd34988a8c47",
+      "authHash": "b9a2ce9766009b342a19381efdc9c666e6f9fce2b87bb9bb9097a3c231d53cc4",
+      "loginHash": "5ec5345dbf4cba51db915c8c6671724d9b5550441b6188a57c8d510e8259a331",
+      "encVault": {
+        "v": 2,
+        "alg": "RSA-OAEP-2048+AES-256-GCM",
+        "wk": "cQPstw8Vv5bes/nNy8MLRAEV0+Q+9kFlNJOC3qVCObdWyXuvyXCFYX6uoKHcvYlV277Kg4MPvmZZFaAoMGTCyYl2PUGDhzq/kzN1wJEcyN1a8BhKyGVaNTEcufqWxgR5ZQBbbQo0Q+qvhoB7c7N8ats4Dzq/tbp4Qp9Xod9uTfBIkjHpZi8+X5FwQVVrzWWM0T8yUEqtkP9TZg+RJCYZnLY/iRI28nKKmGZFA2IdtNVbfjRjtOU94ZyUHhhF5B4znlZjNOWESCpCxiBm/NvizzxvO16Al1Dq982fXiz/HGzbL/lz/LgQJcCDRUQI7dLChtjRFxK+BYY+0hHqC3IokA==",
+        "iv": "uCVMTmBf8w27axkH",
+        "ct": "XxpTD3AhS8Qq9JMiR2UJeqMKw4rl4ARlbea5n3uiyFJ9J5Da80rdd2aXf97B+02K8/SV4M8a6Vx5jyassEy86pJze+/z+sccs9rNn9Kgwcq1JM/f+Xeo6dV7dFcMvD2OYwfwwEAYQ/Hd53R7DMYcSNCuXoIcibd3NIBtsflsGjumrPFqF0QNsP3K65cH2tUg2vVPIw1czupjderiUleMeTXIND+r1EydEQWMaeXhFLISraCVTRQhyY1IOQ1jlL99u0pN8DYu/Ba0TYp0XO3czXqBKIeso2bByA=="
+      },
+      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+      "tools": [],
+      "bioTools": [],
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Struktur Biologiyası və Dərman Dizaynı",
+        "Süni İntellekt və Biotibb ML"
+      ],
+      "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
+      "weeklyTime": "Həftədə 2–4 saat",
+      "motivation": "Bioinformatika Azərbaycanda Hələdə Çox İnkişaf Etməyib. Bu Fürsəti Görüb Dəyərləndirmək İstədim. Bioinformatikaya Marağım Var, Bu  Sahədə İrəliləmək İstəyirəm.",
+      "yearGoal": "Konkret hədəfim phyton və biophyton kimi proqramlarda işləmək bacarığı əldə etməkdir.",
+      "dateApplied": "2026-12-21",
+      "status": "Gözləyir",
+      "regRoleType": "student"
+    },
+    {
+      "id": "app-1797840284259",
+      "memberId": "mem-1797840283560",
+      "isTeacher": false,
+      "fullName": "Rəsmiyyə Məşədiyeva (Baba)",
+      "email": "rasmiyya.mashadiyeva.baba@bsu.edu.az",
+      "phone": "0777329290",
+      "profileUrl": "",
+      "faculty": "Bakı Dövlət Universiteti (BDU)",
+      "major": "Biologiya",
+      "course": "Bakalavr (II kurs)",
+      "studyLang": "İngilis bölməsi",
+      "gpa": "96.60",
+      "username": "mrinurarea_51",
+      "password": "",
+      "authSalt": "2cc4e6ff330a4b81b11607761b56b978",
+      "authHash": "6709f0ef97a896971de56fa18d6d3f064a9e16e598aa12a22f86747343d36997",
+      "loginHash": "ddb72e44b282a9b140216cec591237ccafc4076bdce37db2d82c942d281fdee6",
+      "encVault": {
+        "v": 2,
+        "alg": "RSA-OAEP-2048+AES-256-GCM",
+        "wk": "Kip/rQ/laFVDJCnUvGSvphpebJKXEn0No53bjggINNmeoLs/YNyMXrm89UZhM6m8lwVr4g5/3AiylPOel+JpalpEl+0V4mXSLItWO/U3xMl+YWRW63Jfyn9gEWvw61k9aNSirzN3HopiIh+OXPaqT9N5azozjCE3JUDmlLkYMNS9EpJxM28vYcBXAMUqqbKhP3fchP+Kygo3ChyNQaMFLH8aUENuuapWohKN2kIUb3NPt4hkdUw2FF3051ZbdwMqN68CZOZqdHsMYBsz5Cj09R7hu6VCw9e/CS5Z4pNM2YlEOMtkVNUtBBKukE/S4WI4KO7CsD2nNqDwbCV8q4OSnA==",
+        "iv": "ocX3PaHyhqGUHuuq",
+        "ct": "cKm2MK4OuN21geIVRbocoeQFp+Rnq9Hbl8/uTW/nr8zd9u/cxbv/aGkgfCRNnuKBgllV2DjpTH7aCV0TpNONq7OgUZ5g4Xvx7cGjDnr5ShgjJgziWzulVjhETL1ACBuxX4QRLfXMWVjzhpwoHAkyAnDeZ3SiEmf4XX6NRZJAGZo1p3AfgRLswTrOr0BEv4kdx2qUzhZn40HyGLVgPtnbDxuJAZrQ988N+KKUkmFMwBLji2bLk3uDrI1dgh8i0icL/JSeO0t/ZXf1eRcVnEaQPiFBreWo/tlQtO021/4Y1NkGEw=="
+      },
+      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+      "tools": [
+        "Python",
+        "R / RStudio"
+      ],
+      "bioTools": [
+        "RCSB PDB",
+        "AlphaFold DB"
+      ],
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Struktur Biologiyası və Dərman Dizaynı",
+        "Transkriptomika və RNA-Seq"
+      ],
+      "roleInterest": "Tədqiqatçı / Layihə və Hakaton Komandası Üzvü",
+      "weeklyTime": "Həftədə 2–4 saat",
+      "motivation": "Usaqliqdan biologiyaya hevesliyem ve bunu xarakterimin bir parcasi etmisem ve ferqli sahelerine yiyelenmeyi istemisem. Her birinde mukemmel olmasa da medium level da oyrenmeye can atiram, Azərbaycanda bioloji python kurslari olmadigi ucun heveskar kimi mesgul Ola bilmemisem. Universitetde kecdiyimiz biostat dersi ise kifayet olmadigi üçün bu sahede",
+      "yearGoal": "Eslinde bir layihe ideyam yoxdur cunki hele de bununla neler edeceyimin fərqinə varmamisam amma drug discovery-de isletmek isteyerem",
+      "dateApplied": "2026-12-21",
+      "status": "Gözləyir",
+      "regRoleType": "student"
+    },
+    {
+      "id": "app-1797838399724",
+      "memberId": "mem-1797838399275",
+      "isTeacher": false,
+      "fullName": "Arzu Məmmədli (Azər)",
+      "email": "mmmdliarzu16@gmail.com",
+      "phone": "703579394",
+      "profileUrl": "https://www.linkedin.com/in/arzu-məmmədli-532a6a457",
+      "faculty": "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      "major": "Kompüter mühəndisi",
+      "course": "Bakalavr (I kurs)",
+      "studyLang": "Azərbaycan bölməsi",
+      "gpa": "",
+      "username": "mmmedliarzu@16",
+      "password": "",
+      "authSalt": "22933273ce398194e9dbeffe33b25da0",
+      "authHash": "d141bf3278b0d0f2182053119875c307dd8fa31f90a3caad4a1853a84b48895a",
+      "loginHash": "25859e4620c76161aacd3b18fe4568be3cfdc7115d1ee32dfa1cb46d4f468a0d",
+      "encVault": {
+        "v": 2,
+        "alg": "RSA-OAEP-2048+AES-256-GCM",
+        "wk": "ic1x8Q+/97SI7mYigS5g/Svrm/NM/NsnzfwIQKb4NLR7aXcYMThldET4u8hVyIzq2JTH/GYWRMZbNEFxX0SoaGkTvwOn5mo/suLRcGZNCgcjPYaEfR5ZPC46aNST8swZNkHhlfC1x9iNQ293SdWr8/7oO4j7a4JNC1KSw0oj0atvA3eJ+BvBCo+mttyazFqY4ilJGaFeyEJticYvLNGJNhobIRKn+1UIDdvBdww+XeBMfdFcMyO9pPoSplLIpFz5B19vac16s4SweMtnN8fPzCmNylSTM06IBFCHRpHKB/JPKYoW2JZtocBC6euvV/tgdp1FrVLILShloeFAbT0o/A==",
+        "iv": "c+jVNv9QqX61TLuJ",
+        "ct": "63H9SQmbhQB9SEq9wLzel8hKtcifJlfJmK7VpBlDII3OdfRlCbtyXrIcrJzmq7gjiSxZrDwqRDPvgDG8nWZ+fmkzkqir6Y1a4XaUhbNPjN6eXBQM8GW5++ny+dRh+h10coyrPhQblKllXmJ4/+dhDxPDdsAENTYJuQDn1LEqQuQ42dJHC9Z9BXwZxyO5C8mi5yCKn6OCStS11GLbORyVszmBO0ggESy8x8veTOI1jV8DqkTK/ScbIscTUTidaQiBz7z4MB8vVVI="
+      },
+      "programmingSkill": "Başlanğıc (Təməl sintaksisi bilirəm)",
+      "tools": [
+        "Python"
+      ],
+      "bioTools": [],
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Struktur Biologiyası və Dərman Dizaynı",
+        "Süni İntellekt və Biotibb ML"
+      ],
+      "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
+      "weeklyTime": "Həftədə 2–4 saat",
+      "motivation": "CarboxMol Scientific Society-yə qoşulmaq istəməyimin əsas səbəbi elmi biliklərimi artırmaq, yeni sahələr öyrənmək və özümü akademik baxımdan inkişaf etdirməkdir. Elmə, xüsusilə müasir texnologiyalara və informatika sahəsinə marağım var. Bu cəmiyyət vasitəsilə elmi seminar və təlimlərdə iştirak etmək, yeni insanlarla fikir mübadiləsi aparmaq və koma",
+      "yearGoal": "Bir il ərzində elmi araşdırma aparmaq, yeni bilik və bacarıqlar əldə etmək, ən azı bir komanda layihəsində iştirak etmək istəyirəm. Xüsusilə informatika və biologiyanın kəsişdiyi bioinformatika sahəsini öyrənmək mənim üçün maraqlı olardı. Gələcəkdə k",
+      "dateApplied": "2026-12-21",
+      "status": "Gözləyir",
+      "regRoleType": "student"
+    }
+  ],
   "rejectedAppIds": [],
   "teachers": [
     {
@@ -7192,7 +7364,16 @@
     "evt-1797152923267-mu4bt",
     "evt-reg-1797173110930-ixrl",
     "evt-1797197696134-mwetr",
-    "evt-memprof-1797267354530-ya1p"
+    "evt-memprof-1797267354530-ya1p",
+    "evt-reg-1797838399726-b4ae",
+    "evt-rescue-1797838845039-c0op",
+    "evt-reg-1797840284326-e17w",
+    "evt-reg-1797843087559-vc74",
+    "evt-rescue-1797847372176-hazf",
+    "evt-rescue-1797850872069-q977",
+    "evt-rescue-1797850908075-l7vj",
+    "evt-rescue-1797851308001-2ilb",
+    "evt-reg-1797852222555-wokm"
   ],
   "deletedIds": [
     "mem-fs-mirzzadbagdagul",
