@@ -1,11 +1,11 @@
 {
   "registryVersion": "3.0.0",
-  "lastUpdated": "2026-12-22T02:58:53.778Z",
+  "lastUpdated": "2026-12-23T00:07:22.655Z",
   "approvedBy": "CMSS Koordinatorlar Şurası (Sistem İdarəçisi: Süleyman Hacızadə)",
   "autoSyncEnabled": true,
   "totalApprovedMembers": 91,
   "totalApplications": 91,
-  "totalPendingApplications": 4,
+  "totalPendingApplications": 5,
   "totalTeachers": 4,
   "members": [
     {
@@ -6895,6 +6895,48 @@
   ],
   "pendingApplications": [
     {
+      "id": "app-1797975337931",
+      "memberId": "mem-1797975337647",
+      "isTeacher": false,
+      "fullName": "Amin İsmayıl (Zamin)",
+      "email": "aminismayil123321@gmail.com",
+      "phone": "0708863232",
+      "profileUrl": "",
+      "faculty": "Azərbaycan Tibb Universiteti (ATU)",
+      "major": "İctimai Səhiyyə",
+      "course": "Bakalavr (II kurs)",
+      "studyLang": "Azərbaycan bölməsi",
+      "gpa": "91.6",
+      "username": "amin",
+      "password": "",
+      "authSalt": "dcc4843e6e2f1c60393c8ca6688bab4a",
+      "authHash": "42c92633072ca38a08ae81819b95b8818771d019b99201d04f63a0404920737c",
+      "loginHash": "fd12eda4df9b99b1037a7afd588d3d9cd3388f58a90d091dd9ba453363d1919c",
+      "encVault": {
+        "v": 2,
+        "alg": "RSA-OAEP-2048+AES-256-GCM",
+        "wk": "HDb+q7NA5ceQRgsNhsVhT3C3GDgVlvDkxRX4GaRyK8OBZ2khWxR3OGiAHvunWTgVgyrwn7wlje4fVmIlh9YrfDi9I2Xm0RMqpgJCfl/SAxJphHcDnQ1KkL+r9/sf49fEgigyT9NbfUXTW4R4L4UIACyIKsjdF15hchgGF1Uverfn7CVGiMdqRYMgXX/8DWDTrm8290FOUYMQSYs/gaIewsLYGGGezSM7xpMK/UDhNqThxm6cDVN1QDG5CFvQMm78c+6S7PmyBoJ4Hlg87Lw/zDQYCzAY6z1NSDkTK6TN7eGKwISyY4CSnrkqNZXoMSB72GbbkiX+j2Fhhch7we+FBQ==",
+        "iv": "htG2/u5lDRcZnLWL",
+        "ct": "FuLPIp4CEyRDaoJSL69K04tC4TSClrm8B27a9AL7ZP2iDP8/NAV8wu5FpbW7lH8NtHwACM30vGJSmRaUhi4IiWDfIxtsFoWOJDkRASLAQ8ATfwBusnq0IbnT9Qk7uhYRWCV/Gy/s0JxJK7u4FYxVq1vw5h6Tl+8rYHJ8cdsjXqw6a0EEIwK8H7+FG7O/jJ+3Q5AtRPWn4Mp++mSrkTCM4SsR9sEtR6VXah/PSk8r9ErVxJen+v6e9dyAK8HhVkqaAQt0WQI="
+      },
+      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+      "tools": [],
+      "bioTools": [],
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Transkriptomika və RNA-Seq",
+        "Süni İntellekt və Biotibb ML",
+        "Filogenetika və Təkamül Ağacları"
+      ],
+      "roleInterest": "Tədqiqatçı / Layihə və Hakaton Komandası Üzvü",
+      "weeklyTime": "Həftədə 2–4 saat",
+      "motivation": "Tibbi mikrobiologiya MLS üçün lazım olan təməl bilgilər, elmi işlərimi hazırlamaq üçün bünövrə qazanmaq",
+      "yearGoal": "Şəxsi elmi məqalələr hazırlamaq",
+      "dateApplied": "2026-12-22",
+      "status": "Gözləyir",
+      "regRoleType": "student"
+    },
+    {
       "id": "app-1797852222553",
       "memberId": "mem-1797852222349",
       "isTeacher": false,
@@ -7378,7 +7420,8 @@
     "evt-rescue-1797879268573-door",
     "evt-rescue-1797879303592-viqt",
     "evt-rescue-1797879304590-xyjz",
-    "evt-rescue-1797893743963-egbr"
+    "evt-rescue-1797893743963-egbr",
+    "evt-reg-1797975337940-fvly"
   ],
   "deletedIds": [
     "mem-fs-mirzzadbagdagul",
