@@ -1,11 +1,11 @@
 {
   "registryVersion": "3.0.0",
-  "lastUpdated": "2026-12-24T13:06:58.807Z",
+  "lastUpdated": "2026-12-24T19:45:18.876Z",
   "approvedBy": "CMSS Koordinatorlar Şurası (Sistem İdarəçisi: Süleyman Hacızadə)",
   "autoSyncEnabled": true,
   "totalApprovedMembers": 91,
   "totalApplications": 91,
-  "totalPendingApplications": 5,
+  "totalPendingApplications": 6,
   "totalTeachers": 4,
   "members": [
     {
@@ -6895,6 +6895,47 @@
   ],
   "pendingApplications": [
     {
+      "id": "app-1798124500574",
+      "memberId": "mem-1798124500362",
+      "isTeacher": false,
+      "fullName": "Fazilə Əlizadə (İlqar)",
+      "email": "alizadefazile06@gmail.com",
+      "phone": "+994997280106",
+      "profileUrl": "https://www.linkedin.com/in/alizade-fazile/",
+      "faculty": "Bakı Dövlət Universiteti (BDU)",
+      "major": "Biologiya",
+      "course": "Bakalavr (IV kurs)",
+      "studyLang": "Azərbaycan bölməsi",
+      "gpa": "82.6",
+      "username": "fazilezade",
+      "password": "",
+      "authSalt": "eb1e4cefffe82ce6b2ff54f21e1d62bb",
+      "authHash": "57327983144845cc856a58897bd59ac026f65964190be5ff0a5a240eda290bc4",
+      "loginHash": "5019ecd4470ecf57acf48dac87645676b99718812ab07c6f208dd9c52b9f21e2",
+      "encVault": {
+        "v": 2,
+        "alg": "RSA-OAEP-2048+AES-256-GCM",
+        "wk": "XK1Ku713nMGUsc+O0x+Fc4EzsskRYC8DTGxfs2dCyAeindNipaHU7BmC8EsZVRXPVtb+4FA8RZYENSVQqLH9Ib2MAdUVeL5Tc3b+bVDryK/Sntf+dQhoXrNMvQYIWamlG7N+TTmxAU2jgyHDg8DuJ20mScQNkJgI6dDQD3p+MohrHI2Wx3hcztN3Q4TsxbcYpHes/y62hJhp+PDBjl88x+13t9/VC6I42jZw/H7GLAR/4yjg/TAxkuTVNy172EWmJqWe4sZWfiv70WevlPGNxzj5bcS8jhesDlyMEAk48povnhANdunY5rWEpMXiqTgtvZZFtU0n79Fy0Vn1U4X4Qw==",
+        "iv": "mnEI3lnnI0/+Jn30",
+        "ct": "5+0UN2SfIKW54hvMAJZ7ZJtMm5h9HmxVt7ZcIYylcF7LbFd1eINLZ/RNT2JC1+9VvQQlK0/AQ9nzWJ8o1oIARHlTKOX4FShkk8zeolNUhYB1Jqxg6ErqNKtBmdwT80HJI+KkHRWCRTj5pWHsb5bE0b+V+dJUvi24su1SWbFQb5iytJNoWhGP/sRGJD/Ow4RqB2gcxq6SQktSgSyT5epwQYRQ+0F74HfTRH+1SivTqg8L5AQmMhICr7UjmYt4zZEGUc+AJGX5lwtNQlxDDkpEKQ=="
+      },
+      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+      "tools": [],
+      "bioTools": [],
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Struktur Biologiyası və Dərman Dizaynı",
+        "Transkriptomika və RNA-Seq"
+      ],
+      "roleInterest": "Tədqiqatçı / Layihə və Hakaton Komandası Üzvü",
+      "weeklyTime": "Həftədə 4–6 saat",
+      "motivation": "Bioinformatika ilə yeni-yeni tanış olan və öyrənmə motivasiyası yüksək olan bir tələbə kimi CarboxMol-un  təklif etdiyi fürsət hansı ki, sistemdə buna aid təlim videoları və lazım olduqda dəstəyin göstərilməsi, ən əsası bütün bunların ödənişsiz olması. Həqiqətən mənim tam olaraq axtardığım mühit bu olduğu üçün dərhal üzv olma qərarı aldım. İrəlləyə",
+      "yearGoal": "Bir il sonra düşünürəm ki, hər gün davamlı şəkildə müəyyən vaxt ayırdıqda bir çox sahədə böyük inkişaf fərqi əldə etmək olar. Bunun üçün də növbəti 12 ay ərzində bir hakaton iştirakçısı olub maksimal uğur əldə etmək və bioinformatik dataları analiz e",
+      "dateApplied": "2026-12-24",
+      "status": "Gözləyir",
+      "regRoleType": "student"
+    },
+    {
       "id": "app-1797975337931",
       "memberId": "mem-1797975337647",
       "isTeacher": false,
@@ -7423,7 +7464,14 @@
     "evt-rescue-1797893743963-egbr",
     "evt-reg-1797975337940-fvly",
     "evt-rescue-1798102956350-535m",
-    "evt-rescue-1798116853139-mlqa"
+    "evt-rescue-1798116853139-mlqa",
+    "evt-rescue-1798123780944-ex87",
+    "evt-rescue-1798123846432-0wm2",
+    "evt-reg-1798124500576-ui71",
+    "evt-rescue-1798128738846-dvnv",
+    "evt-rescue-1798128776849-3mee",
+    "evt-rescue-1798131854471-7qeu",
+    "evt-rescue-1798131890482-cr7n"
   ],
   "deletedIds": [
     "mem-fs-mirzzadbagdagul",
