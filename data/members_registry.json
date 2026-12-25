@@ -1,11 +1,11 @@
 {
   "registryVersion": "3.0.0",
-  "lastUpdated": "2026-12-24T23:52:31.648Z",
+  "lastUpdated": "2026-12-25T12:57:29.904Z",
   "approvedBy": "CMSS Koordinatorlar Şurası (Sistem İdarəçisi: Süleyman Hacızadə)",
   "autoSyncEnabled": true,
   "totalApprovedMembers": 91,
   "totalApplications": 91,
-  "totalPendingApplications": 6,
+  "totalPendingApplications": 7,
   "totalTeachers": 4,
   "members": [
     {
@@ -6895,6 +6895,49 @@
   ],
   "pendingApplications": [
     {
+      "id": "app-1798178890552",
+      "memberId": "mem-1798178890066",
+      "isTeacher": false,
+      "fullName": "Tahirə Uluxanova (İsrafil)",
+      "email": "tahireuluxanova@gmail.com",
+      "phone": "0703806272",
+      "profileUrl": "",
+      "faculty": "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      "major": "Molekukyar Biologiya",
+      "course": "Magistratura (I kurs)",
+      "studyLang": "Azərbaycan bölməsi",
+      "gpa": "",
+      "username": "ulukhanova",
+      "password": "",
+      "authSalt": "a0e5a6b59312e9c3638acb670c4e500d",
+      "authHash": "867dd47856eeb8b0a0a0c665b91b6de5c005d589552a2e7606b48836900633f5",
+      "loginHash": "3335662311c7cb05397d892e3d3cac8aac843e7c0842530c3926cf738aae601c",
+      "encVault": {
+        "v": 2,
+        "alg": "RSA-OAEP-2048+AES-256-GCM",
+        "wk": "Fy3Itrz4Ehmk46Rtpa7AQPusA9R/bYmuM1eOmwgQOUgHpP+adcUo67UbUPM36r8ZcwxyB6E4ihzxc/uU5T/G8/IIEAhEoOlUDReIPiaO3ze5AS2WYqv9dQcQg2H8oMgDHh2nmHyxSK8BgJvYti51QloaXrP2pXg8/5H3VhygIADlERgDy0DMGedb5Cl95tIivgxLLyiUTMKQ9yirzyhH05GY/tR8AShk0txV/pF+V2Zq24MyHiamJjJZ6C6MYQzfq1HxK7Tw00eyxIt1TXud1OGwaO90mVQL25e5YRSBM3w+6pd5a4ctKZKl8YF4GGlH0Gl+LZFegv2QR2eOCnqt4w==",
+        "iv": "fosWPtjz8Sb91eOp",
+        "ct": "xU8gLVuNkLPkrZOvcvfXjQcAkYz9O1r1GmmohU1L5gjkvIz7gcTW3hsk4YRKWbYZK71wKa11fEmDq0AjLghhjkvRguqDs5qRAgUqvmwjyfqyJf7dy+BEh5S+QdlcdRfmgOcT1BeDNeSXSnH5Gr1Yu2iEQuDuYfoetbhDp5qhCtHeOoOrZr/BPh15Z2SLvTCHo6Uw/4tashUxdATzqHYL0IuNIf2vZCzPtLRgDYHgUGo2Cswy6qgH88t51n4/OAJsOsslNTAtaHTnIqMA6dyzEko="
+      },
+      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+      "tools": [],
+      "bioTools": [
+        "NCBI / BLAST"
+      ],
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Struktur Biologiyası və Dərman Dizaynı",
+        "Süni İntellekt və Biotibb ML"
+      ],
+      "roleInterest": "Tədqiqatçı / Layihə və Hakaton Komandası Üzvü",
+      "weeklyTime": "Həftədə 2–4 saat",
+      "motivation": "Biologiya və müasir texnologiyaların birləşməsinə olan marağım məni bioinformatika sahəsini öyrənməyə yönəldib. Hazırda Molekulyar biologiya üzrə magistr təhsili alıram və mövcud biliklərimi yeni texnologiyalarla genişləndirmək istəyirəm.\n\nBu proqrama qoşulmaqda məqsədim bioloji məlumatların təhlilini, genetik məlumatlarla işləməyi, proqramlaşdırma",
+      "yearGoal": "Layihələrdə iştitak etmək,məqalə yazmaq",
+      "dateApplied": "2026-12-25",
+      "status": "Gözləyir",
+      "regRoleType": "student"
+    },
+    {
       "id": "app-1798124500574",
       "memberId": "mem-1798124500362",
       "isTeacher": false,
@@ -7474,7 +7517,15 @@
     "evt-rescue-1798131890482-cr7n",
     "evt-rescue-1798147759296-thks",
     "evt-rescue-1798147759973-3v4o",
-    "evt-rescue-1798147795298-w08p"
+    "evt-rescue-1798147795298-w08p",
+    "evt-rescue-1798178518202-o1x0",
+    "evt-rescue-1798178519760-unfp",
+    "evt-reg-1798178890557-x8gp",
+    "evt-rescue-1798185387444-bom5",
+    "evt-rescue-1798185388976-lty5",
+    "evt-rescue-1798185389743-hni8",
+    "evt-rescue-1798190395605-a9u3",
+    "evt-rescue-1798190399985-tmws"
   ],
   "deletedIds": [
     "mem-fs-mirzzadbagdagul",
