@@ -1,6 +1,6 @@
 {
   "registryVersion": "3.0.0",
-  "lastUpdated": "2026-12-25T12:57:29.904Z",
+  "lastUpdated": "2026-12-25T19:31:59.060Z",
   "approvedBy": "CMSS Koordinatorlar Şurası (Sistem İdarəçisi: Süleyman Hacızadə)",
   "autoSyncEnabled": true,
   "totalApprovedMembers": 91,
@@ -7525,7 +7525,10 @@
     "evt-rescue-1798185388976-lty5",
     "evt-rescue-1798185389743-hni8",
     "evt-rescue-1798190395605-a9u3",
-    "evt-rescue-1798190399985-tmws"
+    "evt-rescue-1798190399985-tmws",
+    "evt-rescue-1798204231394-21m2",
+    "evt-rescue-1798204233979-l9mk",
+    "evt-rescue-1798204235397-4ior"
   ],
   "deletedIds": [
     "mem-fs-mirzzadbagdagul",
